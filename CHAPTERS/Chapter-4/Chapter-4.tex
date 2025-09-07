@@ -1,0 +1,198 @@
+\chapter{Implementation}\label{chap3} 
+ \rhead{Chapter \thechapter: Implementation}
+	       \lhead{}
+	       \cfoot{\thepage}
+	           \emph{This chapter explain how the project was built and put together. It describes the tools, techniques, and processes used to turn the design into a working system. This chapter goes over the main features, parts, and steps taken to make sure the system works as planned, showing how each part was created and connected to achieve the project’s goals.}
+
+\section{Development Tools}
+Following Development environment is used while developing Auction:
+\begin{itemize}
+\item HTML,CSS and JS
+\item Bootstrap
+\item Laravel 11.23.2 (PHP Framework)
+\item MYSQL (DATABASE)
+\item Visual Studio Code (VS CODE)
+\item Visual Paradigm Diagramming
+\item Draw.io
+\item Enterprise Architect 
+\item Overleaf for documentation
+
+\end{itemize}
+Tools for system design and diagrams.
+
+\section{Front-end Design}
+The Front-end Design section outlines the user interface and experience aspects of the project, focusing on creating a visually appealing and user-friendly application. Bootstrap was used as the primary front-end framework to ensure a responsive and consistent design across various devices. This section details the layout, styling, and interactive elements that make the application easy to navigate, while also covering the design principles and libraries that enhance accessibility and visual cohesion. Each component is crafted to meet functionality requirements, delivering an intuitive and engaging experience for users.
+
+\subsection{Homepage}
+The Homepage section describes the main landing page of the application, which serves as a central hub for navigation and user engagement. The homepage includes a navigation bar with key links to sections such as Home, DEO Portal, Gallery, New Notifications, Job Alerts, and About Us, enabling easy access to important information. This section details the structure, design choices, and layout of the homepage, emphasizing its role in providing users with a clear, organized entry point to explore the application’s features and updates efficiently.
+Home page as shown in Figure \ref{Ch4-Fig1}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5.5in]{Figures/implementation screenshot/homepage.png}}
+    \caption{Home Page}
+    \label{Ch4-Fig1}
+\end{figure}
+\pagebreak
+\subsection{Login Page}
+The Login Page section describes the secure access point for users to enter the application. Designed with a simple and user-friendly layout, the login page enables authorized users to enter their credentials and gain access to the system’s features. This section explains the design elements used to create a clear and accessible interface, ensuring ease of use while maintaining security. Additionally, it covers any validation mechanisms in place to enhance data accuracy and protect user information.
+login page as shown in Figure \ref{Ch4-Fig2}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in]{Figures/implementation screenshot/login.jpg}}
+    \caption{Login Page}
+    \label{Ch4-Fig2}
+\end{figure}
+\pagebreak
+\subsection{Admin Dashboard}
+The Admin  Dashboard section describes the interactive dashboard designed to provide administrators with real-time insights and analytics. This dashboard displays key performance metrics, trends, and visualizations through charts, graphs, and tables, allowing administrators to monitor data and make informed decisions.
+Admin Dashboard page as shown in Figure \ref{Ch4-Fig3}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4in]{Figures/implementation screenshot/admin dashboard.png}}
+    \caption{Admin Dashboard Page}
+    \label{Ch4-Fig3}
+\end{figure}
+
+\subsection{Admin View Schools}
+The Admin View All Schools section describes the interface where administrators can view detailed information on all registered schools within the system. This feature provides a comprehensive, organized list of schools with essential data points such as school names, emis code, district, etc. The section covers the layout and functionality designed to allow administrators to efficiently search filter making it easier to monitor and manage school-related information. 
+Admin View Schools page as shown in Figure \ref{Ch4-Fig4}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4in]{Figures/implementation screenshot/add school.jpg}}
+    \caption{Admin View School Page}
+    \label{Ch4-Fig4}
+\end{figure}
+
+\subsection{Admin Create School}
+The Admin Create School section is a key feature that enables administrators to efficiently add new schools to the system. This functionality provides a well-structured and user-friendly form designed to capture all the essential details required for a school’s registration. Administrators can input important information, including the school’s name, EMIS code, tehsil, district, union council, and password details. Additionally, the form allows the inclusion of any specific attributes or customized information that might be needed based on the requirements of the school or region.Once all the fields are completed, the data is securely stored in the system, ensuring accuracy and ease of access for future reference. This feature is seamlessly integrated into the Admin Dashboard page, providing administrators with a centralized platform to manage and monitor schools effectively. The interface, as illustrated in Figure, ensures clarity and simplicity, making the process of adding new schools quick and straightforward. 
+Admin create school page as shown in Figure \ref{Ch4-Fig5}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in]{Figures/implementation screenshot/create school.jpg}}
+    \caption{Admin Add School Page}
+    \label{Ch4-Fig5}
+\end{figure}
+
+\subsection{Admin View Employees}
+The Admin View All Employees section provides a comprehensive and user-friendly interface for administrators to access a detailed list of all employees within the system. This feature is designed to enhance efficiency by offering a robust search functionality, allowing administrators to quickly filter records based on specific criteria such as name, email, or other relevant attributes.In addition, the section includes pagination, which ensures that large datasets are organized into manageable sections, making it easier to navigate and review employee information. This combination of features simplifies the process of locating and managing employee records, contributing to a streamlined administrative experience.
+Admin view employees page as shown in Figure \ref{Ch4-Fig6}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4in]{Figures/implementation screenshot/view employees.jpg}}
+    \caption{Admin View Employees Page}
+    \label{Ch4-Fig6}
+\end{figure}
+
+\subsection{Admin Transfer Employee}
+The Admin Transfer Employee section outlines a crucial functionality that empowers administrators to seamlessly transfer employees from one school to another within the system. This feature ensures efficient management of staff by allowing administrators to initiate transfers using the unique EMIS code of the schools involved.By simply entering the EMIS code of the source and destination schools, administrators can process the transfer request with ease, ensuring that all necessary details, such as the employee's record and associated information, are updated accurately. This feature streamlines the transfer process, reduces manual workload, and maintains consistency across the system.
+Admin Transfer employee page as shown in Figure \ref{Ch4-Fig7}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4.5in]{Figures/implementation screenshot/transfer employee.jpg}}
+    \caption{Admin Transfer Employee}
+    \label{Ch4-Fig7}
+\end{figure}
+
+\subsection{Admin Promote Employees}
+The Admin Promote Employee section outlines the functionality that allows administrators to promote an employee to a new designation within the system.This feature is designed to simplify the promotion process by offering a user-friendly form where administrators can easily select an employee and define their new role or designation.The form also includes fields for capturing additional relevant details, such as the promotion date, promotion order, and any other required information. Once submitted, the system automatically updates the employee's record to reflect the changes, ensuring accuracy and consistency across the platform. This functionality not only enhances administrative efficiency but also helps maintain an organized record of employee advancements within the organization.
+Admin Promote Employee page as shown in Figure \ref{Ch4-Fig8}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in]{Figures/implementation screenshot/promote.jpg}}
+    \caption{Admin Promote Employee Page}
+    \label{Ch4-Fig8}
+\end{figure}
+
+\subsection{Admin Manage Profile}
+The Admin Manage Profile section describes the functionality that allows administrators to update their profile information and change their password. Through this functionality, administrators can update their profile details, such as contact information or display preferences, ensuring that their account remains accurate and up to date.Additionally, this section includes an option to securely change their password, enhancing account security. By offering these capabilities in a user-friendly interface, the Admin Manage Profile feature ensures administrators can maintain control over their account information efficiently.
+Admin Manage Profile page as shown in Figure \ref{Ch4-Fig9}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in]{Figures/implementation screenshot/admin account.jpg}}
+    \caption{Admin Manage Profile Page}
+    \label{Ch4-Fig9}
+\end{figure}
+
+
+
+\subsection{School Admin Create Census Page}
+The School Admin Create Census Page section provides an overview of the interface designed to enable school administrators to complete the annual census efficiently. This feature utilizes a multi-step form that guides users through various sections, including basic information, location details, school status, available facilities, teaching staff, and more.Each step ensures that all required data is collected systematically and accurately, minimizing errors and omissions. The organized structure of the form streamlines the census process, making it user-friendly and effective for capturing comprehensive information about the school’s operations and resources.
+School Admin Create Census page as shown in Figure \ref{Ch4-Fig10}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4in]{Figures/implementation screenshot/create census.jpg}}
+    \caption{School Admin Create Census Page}
+    \label{Ch4-Fig10}
+\end{figure}
+
+\subsection{School Admin Create Employee Page}
+The School Admin Create Employee Page section describes the interface that allows school administrators to create new employee using a multi step form. This feature guides users through multiple sections, such as basic information, address, qualification, and employment details etc ensuring all required data is collected accurately.This interface utilizes a multi-step form that systematically guides users through various sections, including basic information, address details, qualifications, and employment-related information.Each step ensures that the required data is collected accurately and comprehensively, minimizing errors and ensuring consistency. By breaking the process into manageable sections, this feature simplifies the task for administrators while maintaining a high level of data accuracy and completeness.
+School Admin create employee page as shown in Figure \ref{Ch4-Fig11}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in]{Figures/implementation screenshot/create employee.jpg}}
+    \caption{School Admin Create Employee Page}
+    \label{Ch4-Fig11}
+\end{figure}
+
+\subsection{School Admin Add employee Subjects Taught}
+The School Admin Add Employee Subjects Taught section details the functionality for assigning subjects to employees within the school. This feature provides a simple interface where administrators can select an employee and assign one or multiple subjects they are responsible for teaching.Administrators can ensure that each employee's subject assignments are accurately recorded and organized, streamlining the management of teaching responsibilities within the school. The system allows for flexibility in assigning subjects, making it easier to manage workloads and track employee expertise across different areas of study.
+School Admin add employee subject taught page as shown in Figure \ref{Ch4-Fig12}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4in]{Figures/implementation screenshot/subject taught.jpg}}
+    \caption{School Admin Add Employee Subject Taught}
+    \label{Ch4-Fig12}
+\end{figure}
+
+\subsection{School Admin Add Employee Service Training Page}
+The School Admin Add Employee Service Training Page section describes the functionality for recording service training details for employees. This page allows administrators to input information about trainings completed by employees, including training title, date, duration, and funded by fields. The form includes fields for entering key details such as the training title, date, duration, and the entity that funded the training. By capturing this information, the system helps maintain an organized record of employees' professional development, ensuring that all relevant training activities are documented and easily accessible for future reference.
+School Admin Add Employee Service Training page as shown in Figure \ref{Ch4-Fig13}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4in]{Figures/implementation screenshot/service training.jpg}}
+    \caption{School Admin Add Employee Service Training Page}
+    \label{Ch4-Fig13}
+\end{figure}
+
+
+In conclusion, Chapter 4 has outlined the implementation of key features within the system, focusing on the functional components designed to streamline administrative tasks and improve data management. Through detailed explanations of each feature—ranging from user interfaces to data entry and management tools—this chapter highlights how the system was built to meet user needs effectively. By integrating forms, navigation, and management capabilities, the implementation ensures that administrators can perform tasks efficiently, supporting the overall goals of the project.

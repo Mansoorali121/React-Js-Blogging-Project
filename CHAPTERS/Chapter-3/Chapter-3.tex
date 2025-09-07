@@ -1,0 +1,196 @@
+
+\chapter{Methodology/Design}\label{chap3}
+%\newpage 
+ %\rhead{Share\LaTeX}
+ \rhead{Chapter \thechapter:Methodology/Design}
+ \lhead{}
+ %\rfoot{Page \thepage}
+ %\cfoot{Page \thepage}
+ \cfoot{\thepage}
+
+
+
+\section{Software Architecture}
+
+Software architecture is described as the organization or structure of a
+system, where the system represents a collection of components that
+accomplish a specific function or set of functions.
+System software architecture show in Figure \ref{Ch3-Fig1}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in]{Figures/part 2 diagrams/system architecture.JPG}}
+    \caption{Software Architecture}
+    \label{Ch3-Fig1}
+\end{figure}
+
+\section{Activity Diagram}
+
+The Activity Diagram represents the flow of activities or actions
+performed by administrators within the system. 
+Activity Diagram helps stakeholders understand the interaction between
+users and the system, facilitating effective communication, analysis,
+and refinement of system functionality. 
+\subsection{DEO Activity Diagram}
+It provides a clear and
+concise overview of the sequential steps involved in key processes, such
+as managing school and and employees, creating and updating school. DEO activity diagram show in Figure \ref{Ch3-Fig2}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/part 2 diagrams/DEO Activity.jpg}}
+    \caption{DEO Activity Diagram}
+    \label{Ch3-Fig2}
+\end{figure}
+
+\subsection{School Admin Activity Diagram}
+It provides a clear and
+concise overview of the sequential steps involved in key processes, such
+as managing employees and yearly census, creating and updating employees. School activity diagram show in Figure \ref{Ch3-Fig3}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/part 2 diagrams/School Activity.jpg}}
+    \caption{School Admin Activity Diagram}
+    \label{Ch3-Fig3}
+\end{figure}
+
+\subsection{Web Admin Activity Diagram}
+It provides a clear and
+concise overview of the sequential steps involved in key processes, such
+as managing user roles, jobs, notification and gallery, creating and updating. Web admin activity diagram show in Figure \ref{Ch3-Fig4}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/part 2 diagrams/DEO Activity.jpg}}
+    \caption{Web Admin Activity Diagram}
+    \label{Ch3-Fig4}
+\end{figure}
+
+\section{Class Diagram}
+The class diagram presents a structural representation of the
+system\textquotesingle s key entities, their attributes, and the
+relationships between them. It encapsulates essential classes such as
+Administrator, School, employees, Job, and Role, each defining specific
+properties and behaviors relevant to the website\textquotesingle s
+functionality. Through the visualization of classes and
+their associations, the diagram provides a holistic view of the
+system\textquotesingle s design, promoting modularity, scalability, and
+maintainability.
+class diagram shown in Figure \ref{Ch3-Fig5}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/part 2 diagrams/class diagram.jpg}}
+    \caption{Class Diagram}
+    \label{Ch3-Fig5}
+\end{figure}
+
+\section{Sequence Diagram}
+A sequence diagram visually depicts interactions between system components, illustrating the flow of messages over time. Sequence diagrams offer insights into system behavior, aiding in analysis, design, and communication of complex interactions, making them invaluable for understanding software dynamics.
+
+\subsection{Admin Login Sequence Diagram}
+
+The Admin Sequence Diagram for the illustrates the interactions between
+an administrator and the system while performing various tasks. It
+outlines the sequential flow of actions, such as logging in, managing
+school and employee records. 
+admin login  sequence diagram shown in Figure \ref{Ch3-Fig6}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/diagram images/Admin login SD.jpg}}
+    \caption{Admin Login SD}
+    \label{Ch3-Fig6}
+\end{figure}
+
+\subsection{Admin Manage School SD}
+
+\subsubsection{Create/View School}
+
+This is SD for admin to create new school record and view the record,
+admin request to system to create new record system display form where
+admin can fill the record and system will check the record and save
+record into database.school manage sequence diagram shown in Figure \ref{Ch3-Fig7}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5.5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/diagram images/Admin Manage School Record create, view.jpg}}
+    \caption{Admin Create/View School SD}
+    \label{Ch3-Fig7}
+\end{figure}
+
+\subsubsection{Delete School Record}
+
+This is SD for admin to delete the record, admin request to system to
+delete the specific data, system will show all the data, admin select
+the record and press delete button, system will ask for confirmation,
+after confirmation system will delete the record.
+delete school record sequence diagram shown in Figure \ref{Ch3-Fig8}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/diagram images/Admin Manage School Record delete.jpg}}
+    \caption{Admin Delete School Record SD}
+    \label{Ch3-Fig8}
+\end{figure}
+
+\subsubsection{Admin Update Record SD}
+
+This is SD for admin to update the record, admin request to system to
+update the specific data, system will display that record, admin will
+change the data and press update button., system will ask for
+confirmation, after confirmation system will update the record.
+admin update sequence diagram shown in Figure \ref{Ch3-Fig9}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/diagram images/Admin Manage School Record update.jpg}}
+    \caption{Admin Update Record SD}
+    \label{Ch3-Fig9}
+\end{figure}
+
+\subsection{Admin Transfer Employee SD}
+
+This is SD for admin to transfer employee from one to another school.
+admin update sequence diagram shown in Figure \ref{Ch3-Fig10}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=5in, trim=0.1cm 0.1cm 0.1cm 0.8cm, clip]{Figures/part 2 diagrams/Admin Transfer Employee.jpg}}
+    \caption{Admin Update Record SD}
+    \label{Ch3-Fig10}
+\end{figure}
+
+\section{Entity Relationship Diagram}
+
+The entity-relationship model diagram (ERD) is a conceptual
+representation of the data in a software system. During detail design,
+this model is mapped into the physical database model. There are
+different diagramming conventions available for creating ER diagrams.
+ERD shown in Figure \ref{Ch3-Fig11}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.9in, height=6.5in]{Figures/part 2 diagrams/Entity Relationship Diagram.jpeg}}
+    \caption{Entity Relationship Diagram}
+    \label{Ch3-Fig11}
+\end{figure}
+

@@ -1,0 +1,924 @@
+\chapter{Requirements}\label{chap2}
+%\newpage 
+ %\rhead{Share\LaTeX}
+ \rhead{Chapter \thechapter: Requirements}
+ \lhead{}
+
+
+\section{Requirement Specification and Analysis}
+
+Functional and non-functional requirements of these modules are listed
+in this chapter along with the selected functional requirements. This
+chapter also includes the use cases, use case descriptions, system
+sequence diagrams for the selected functional requirements and domain
+model.
+
+\section{Functional Requirements}
+
+A functional requirement defines a function of a system or its
+component. Functional requirements may be calculations, technical
+details, data manipulation and processing and other specific
+functionality that define what a system is supposed to accomplish
+
+\subsection{Admin Module}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.1052\linewidth}|>{\raggedright\arraybackslash}p{0.8948\linewidth}|}
+\caption{Admin Module Functional Requirement}
+\hline
+
+
+\textbf{FR \#.} & \textbf{Description} \\
+\hline
+\endhead
+\textbf{FR 1} & The Admin shall be able to Login to system \\
+
+\textbf{FR 2} & DEO admin shall be able to visualize dashboard, different chart, graphs, and tables to represent key metrics such as school record, employees record etc. \\
+
+\textbf{FR 3} & The DEO admin shall be able to create, modify, and delete schools accounts. \\
+\textbf{FR 4} & The DEO admin shall be able to  manage employee details, including transfers and promotions. \\
+
+\textbf{FR 5} & The school Admin shall be able to manage school records and yearly census.  \\
+
+\textbf{FR 6} & The school Admin shall be able to manage employees record by adding, updating, and deleting  records, including personal information, qualifications etc. \\
+\textbf{FR 7} & Web Admin shall be able to create new job and announcement \\
+
+\textbf{FR 8} & The Admin shall be able to view profile. \\
+
+\textbf{FR 9} & The Admin shall be able to edit profile. \\
+
+\textbf{FR 8} & The web Admin shall be able to manage roles. \\
+
+\textbf{FR 10} & The admin shall be able to Logout from the application. \\
+
+\hline
+\end{longtable}
+
+\subsection{User Module}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.124\linewidth}|>{\raggedright\arraybackslash}p{0.876\linewidth}|}
+\caption{User Module Functional Requirement}
+\hline
+\textbf{FR \#.} & \textbf{Description} \\
+\midrule
+\endhead
+\textbf{FR 1} & User shall be able to view  landing page  \\
+\textbf{FR 2} & User shall be able to view  job alerts and timely news updates.  \\
+
+\textbf{FR 3} & User shall be able to view DEO office, including address, phone number, email, and a contact form for inquiries. \\
+\bottomrule
+\end{longtable}
+
+
+\section{Non Functional Requirements} 
+A non-functional requirement is a requirement that specifies criteria
+that can be used to judge the operation of a system, rather than
+specific behaviors. They are contrasted with functional requirements
+that define specific behavior or functions.
+\begin{itemize}
+    \item \textbf{Maintainability:} The website\textquotesingle s code and design
+should be easy to understand and update, so developers can make changes
+without difficulty.
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Efficiency:} The website should use resources effectively, so it
+doesn\textquotesingle t waste server space or take up too much
+bandwidth.
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Performance:} Users should be able to use the website smoothly
+without delays or long loading times, even when lots of people are using
+it at once.
+
+\end{itemize}
+
+
+\section{System Use Case Modeling}
+
+A use case is a list of actions or event steps, typically defining the
+interactions between a role (known in the Unified Modeling Language as
+an actor) and a system, to achieve a goal. The actor can be a human or
+other external system. Use case model of our system is shown in the
+figure below
+
+\subsection{ School Admin Use Case Modeling}
+
+This use case allow users to manage employee records effectively. Key functionalities include creating, viewing, updating, and deleting employee profiles, along with assigning subjects and documenting service training. Users must log in to access these features and can view a dashboard that provides insights into employee and census data. Additionally, school administrators can manage yearly census tasks, ensuring all relevant information is up to date.
+Admin use case diagram is show  in Figure \ref{Ch1-Fig1}
+
+\newpage
+
+
+
+
+\begin{figure}[h]
+    \centering
+\setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=6in]{Figures/part 2 diagrams/School Admin Use Case.jpg}}
+    \caption{ School Admin Use Case}
+    \label{Ch1-Fig1}
+\end{figure}
+%Figure 1 admin usae case model\\
+
+\subsection{DEO Admin Use Case Modeling}
+The DEO use case diagram outlines the functionalities available to
+users accessing the platform. It encapsulates essential features such as
+viewing the analytics dashboard ,manage schools and employees promotion etc. DEO admin use case diagram is show  in Figure \ref{Ch1-Fig2}
+
+
+
+
+
+\begin{figure}[H]
+    \centering
+\setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=5in]{Figures/part 2 diagrams/DEO Admin Use case.jpg}}
+    \caption{DEO Admin Use Case}
+    \label{Ch1-Fig2}
+\end{figure}
+\subsection{Web Admin Use Case Modeling}
+This usecase allow web admin to manage user roles by creating, updating, assigning, and deleting roles as needed. Additionally, they can create job listings and notifications, manage gallery content, and view or update profile information. The logout function allows users to securely exit the system.. web admin use case diagram is show  in Figure \ref{Ch1-Fig3}
+\begin{figure}[H]
+    \centering
+\setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=5in]{Figures/part 2 diagrams/Web Admin Use Case.jpg }}
+    \caption{Web Admin Use Case}
+    \label{Ch1-Fig3}
+\end{figure}
+
+\subsection{Guest Use Case Modeling}
+Guest use case for guests provides essential public access features. Visitors can view the landing page to learn about the site, access the data dashboard for insights and statistics, and check job alerts for employment opportunities. Additionally, guests can view notifications, keeping them informed about recent updates or announcements. Guest  use case diagram is show  in Figure \ref{Ch1-Fig4}
+\begin{figure}[H]
+    \centering
+\setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=5in,
+    trim=0.1cm 0.1cm 0.1cm 0.8cm, clip ]{Figures/part 2 diagrams/Guest Use Case.jpg }}
+    \caption{Guest Use Case Modeling}
+    \label{Ch1-Fig4}
+\end{figure}
+
+\section{Use Case Description}
+
+Fully dressed use case:~A carefully structured and detailed description
+enabling a deep understanding of the goals, tasks, and requirements.
+
+\subsection{Admin Use case description}
+\subsubsection{Admin Login Use Case}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+
+
+\endhead
+\caption{Admin Login Use Case}
+\hline
+\textbf{Actor} & Admin \\
+\textbf{Description} & This use case describes the steps involved when
+an Administrator logs into the Website to gain access to administrative
+functionalities. \\
+\textbf{Preconditions} & The Administrator has valid login credentials
+(username and password). \\
+\textbf{Post Conditions} & Upon successful login, the Administrator
+redirect to admin dashboard \\
+\bottomrule()
+\end{longtable}
+
+\textbf{Normal Flow}
+
+\begin{itemize}
+\item
+  The Administrator navigates to the login page
+\item
+  The system presents a login form requesting the Administrator to input
+  their username and password.
+\item
+  The Administrator enters their username and password into the
+  respective fields.
+\item
+  The Administrator submits the login form.
+\item
+  The system validates the entered credentials against the stored data.
+\item
+  If the credentials are valid:
+\item
+  The system grants access to the Administrator.
+\item
+  The system redirects the Administrator to the dashboard or the last
+  accessed page.
+\item
+  If the credentials are invalid:
+\item
+  The system displays an error message indicating that the login attempt
+  failed.
+\item
+  The Administrator is prompted to re-enter their username and password.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If the Administrator forgets their password:
+
+\begin{itemize}
+\item
+  The Administrator clicks on the "Forgot Password" link on the login
+  page.
+\item
+  The system prompts the Administrator to enter their email address.
+\item
+  The Administrator enters their email address and submits the request.
+\item
+  The system verifies the email address against the stored data.
+\item
+  If the email address is found:
+\item
+  The system sends a password reset link to the
+  Administrator\textquotesingle s email address.
+\item
+  The Administrator follows the instructions in the email to reset their
+  password.
+\item
+  If the email address is not found:
+\item
+  The system displays an error message indicating that the email address
+  is not registered.
+\end{itemize}
+
+\textbf{Exception}
+
+If the Administrator exceeds the maximum number of login attempts, the
+account may be temporarily locked for security purposes.\\
+\hline
+\subsubsection{DEO Admin Manage School Profile}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{DEO Admin Manage School Profile}
+\hline
+\textbf{Actor} & DEO Admin \\
+\textbf{Description} & This use case describes the steps involved when
+an Administrator performs various operations related to managing school
+records, including creating, updating, viewing, and deleting school
+records. \\
+\textbf{Preconditions} & The Administrator is logged into Website.
+
+The Administrator has appropriate permissions to manage school
+records. \\
+\textbf{Post Conditions} & The changes made to the school records are
+reflected in the system \\
+\bottomrule()
+\end{longtable}
+
+\textbf{Normal Flow}
+
+\textbf{Create School Record:}
+
+\begin{itemize}
+\item
+  The Administrator accesses the school records management section in
+  the admin dashboard.
+\item
+  They choose to create a new school record.
+\item
+  The system displays a form requesting school details like name,
+  address, and contact information.
+\item
+  After filling in the necessary information, the Administrator submits
+  the form.
+\item
+  The system validates the data and saves the new record in the
+  database.
+\end{itemize}
+
+\textbf{Update School Record:}
+
+\begin{itemize}
+\item
+  The Administrator goes to the school records management section in the
+  admin dashboard.
+\item
+  They select the option to view existing school records.
+\item
+  The system lists all available school records.
+\item
+  The Administrator picks the school record to update.
+\item
+  The system displays a form with current details of the selected
+  record.
+\item
+  After making necessary updates, the Administrator submits the form.
+\item
+  The system validates and updates the record in the database.
+\end{itemize}
+
+\textbf{View School Record:}
+
+\begin{itemize}
+\item
+  The Administrator accesses the school records management section in
+  the admin dashboard.
+\item
+  They opt to view existing school records.
+\item
+  The system presents a list of school records with relevant details.
+\end{itemize}
+
+\textbf{Delete School Record}:
+
+\begin{itemize}
+\item
+  The Administrator navigates to the school records management section
+  in the admin dashboard.
+\item
+  They select the option to view existing school records.
+\item
+  The system displays a list of available school records.
+\item
+  The Administrator chooses the record to delete.
+\item
+  The system asks for confirmation.
+\item
+  The Administrator confirms the deletion.
+\item
+  The system removes the selected school record from the database.
+\end{itemize}
+
+\textbf{Alternative Flow}
+if admin enter invalid field's data the system displays an error message
+indicating that error.
+
+\textbf{Exception}
+
+If the Administrator attempts to delete a school record that is
+associated with other data the system displays a warning message
+indicating the dependencies and prompts the Administrator to confirm the
+deletion.\\
+\hline
+\subsubsection{DEO  Admin View Analytic Dashboard}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{DEO Admin View Analytic Dashboard}
+\hline
+\textbf{Actor} & DEO Admin\\
+\textbf{Description} & This use case allow DEO to  access and explore detailed
+analytics dashboards. They can gain insights into various educational
+metrics such as school performance
+and comparative analyses. \\
+\textbf{Preconditions} & The analytics dashboard feature must be
+available and accessible \\
+\textbf{Post Conditions} & The DEO successfully views detailed
+analytics data on the dashboard. \\
+\bottomrule()
+\end{longtable}
+
+Normal Flow
+
+\begin{itemize}
+\item
+  The DEO admin navigates to the analytics section of the DEO website.
+\item
+  The system displays the analytics dashboard, presenting various
+  metrics and visualizations.
+\item
+  The DEO admin selects specific metrics or areas of interest to explore
+  in detail.
+\item
+  The system updates the dashboard accordingly, displaying detailed
+  insights and analyses based on the selected criteria.
+\item
+  The DEO Admin interacts with the dashboard to view trends,
+  comparisons, and other relevant information.
+\item
+  If desired, the DEO Admin  can customize the dashboard by adjusting
+  filters, time periods, or other parameters.
+\item
+  The system dynamically updates the dashboard based on the
+  DEO Admin\textquotesingle s interactions and preferences.
+\item
+  The DEO admin gains valuable insights and information from the
+  detailed analytics presented on the dashboard.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+The system loads the selected template or scenario, displaying
+preconfigured metrics and visualizations.
+
+\textbf{Exception}
+
+If there are technical issues or system errors, preventing the dashboard
+from loading or functioning properly, the system displays an error
+message and prompts the DEO admin to try again later or contact support
+for assistance.
+\pagebreak
+\subsubsection{DEO  Admin Transfer Employees}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{DEO Admin Transfer Employees}
+\hline
+\textbf{Actor} & DEO Admin\\
+\textbf{Description} &This use case enables DEO Admin to transfer employees from one school to another within the district. \\
+\textbf{Preconditions} & DEO Admin is logged in with appropriate permissions. Employee details and school data are up-to-date
+\\
+\textbf{Post Conditions} & The employee’s record reflects the new school assignment, and relevant school databases are updated.
+\\
+\bottomrule()
+\end{longtable}
+
+Normal Flow
+
+\begin{itemize}
+\item DEO Admin accesses "Transfer Employees," and the system shows employee search options.
+\item Admin searches for an employee, and the system displays current details.
+\item Admin selects "Transfer" and chooses a new school.
+System verifies eligibility, and Admin confirms.
+\item System updates records, shows a success message.
+
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If the employee does not meet transfer eligibility criteria, the system notifies the DEO Admin with specific reasons
+
+\textbf{Exception}
+
+If there are technical issues or system errors, preventing to transfer employee the system displays an error
+message and prompts the DEO admin to try again later or contact support
+for assistance.
+\pagebreak
+\subsubsection{DEO Admin Promote Employees}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{DEO Admin Promote Employees}
+\hline
+\textbf{Actor} & DEO Admin\\
+\textbf{Description} & This use case allows DEO Admin to promote eligible employees within their district. \\
+\textbf{Preconditions} & DEO Admin is logged in with appropriate permissions.  \\
+\textbf{Post Conditions} & The employee's record reflects the new designation. \\
+\bottomrule()
+\end{longtable}
+
+Normal Flow
+
+\begin{itemize}
+\item DEO Admin click "Promote Employees," and the system displays eligible employees.
+\item Admin searches and selects an employee for promotion.
+\item System shows current and new designation options; Admin confirms the promotion.
+\item System updates the employee's record and shows a success message.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If the employee does not meet promotion criteria, the system alerts the DEO Admin with specific reasons.
+
+\textbf{Exception}
+
+If a system error or network issue occurs, the system displays an error message and prompts the DEO Admin to try again later or contact support for assistance.
+
+
+
+\subsubsection{School Admin Manage Employees Record}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{School Admin Manage Employees Record}
+
+\hline
+\textbf{Actor} & School Admin \\
+\textbf{Description} & This use case enables administrators to manage
+employees records efficiently. \\
+\textbf{Preconditions} & The school administrator is logged into Website.
+
+The Administrator has appropriate permissions to manage employees
+records. \\
+\textbf{Post Conditions} & The changes made to the employees records are
+reflected in the system \\
+\bottomrule()
+\end{longtable}
+
+\textbf{Normal Flow}
+
+\begin{itemize}
+\item
+  Administrator selects "Employees" in the admin dashboard.
+\item
+  System shows options: Create, Delete, Update, View employees records.
+\end{itemize}
+
+\textbf{Create employees Record}:
+
+\begin{itemize}
+\item
+  Administrator click "Create" button.
+\item
+  System prompts for new employees details.
+\item
+  Administrator fills details and submits.
+\item
+  System validates and saves the new record.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{Update employees Record:}
+
+\begin{itemize}
+\item
+  Administrator click "Update" button.
+\item
+  System lists existing employees records.
+\item
+  Administrator chooses record to update.
+\item
+  System displays editable fields.
+\item
+  Administrator modifies fields and submits.
+\item
+  System validates and updates the record.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{View employees Record:}
+
+\begin{itemize}
+\item
+  Administrator click "View All" button.
+\item
+  System displays list of all employees records.
+\end{itemize}
+
+\textbf{Delete employees Record:}
+
+\begin{itemize}
+\item
+  Administrator chooses "Delete" button.
+\item
+  System lists existing employees records.
+\item
+  Administrator selects record to delete.
+\item
+  System confirms deletion.
+\item
+  Administrator confirms.
+\item
+  System removes record.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If admin enter invalid field's data the system displays an error message
+indicating that error.
+
+\textbf{Exception}
+
+If the input provided during employees record creation or update is
+invalid, the system displays error messages and prompts the
+administrator to correct the input.
+
+If the administrator does not have appropriate permissions, the system
+denies access to the Manage employees functionality and displays an error
+message.
+
+\subsubsection{School Admin Manage Yearly Census}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{School Admin Manage Yearly Census}
+
+\hline
+\textbf{Actor} & School Admin\\
+\textbf{Description} & This use case allows the School Admin to manage and update the yearly census data for the school. \\
+\textbf{Preconditions} & School Admin is logged in with the necessary permissions, and previous census data is accessible. \\
+\textbf{Post Conditions} & The system stores the updated census data, making it available for reporting and analysis. \\
+\bottomrule()
+\end{longtable}
+
+Normal Flow
+
+\begin{itemize}
+\item School Admin accesses "Add Yearly Census," and the system shows multistep form data.
+\item Admin fill fields with current data.
+\item Admin submits the census form; the system validates and saves the data.
+\item System displays a success message.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If data validation fails, the system highlights errors and prompts the School Admin to correct them.
+
+\textbf{Exception}
+
+If a system error or network issue occurs, the system displays an error message, advising the School Admin to try again later or contact support.
+
+
+
+\subsubsection{Web Admin Manage Job}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{Web Admin Manage Job}
+
+\hline
+\textbf{Actor} &  Web Admin \\
+\textbf{Description} & This use case enables to manage job announcements
+efficiently. Admin can create, delete, update, and view job
+announcements to communicate employment opportunities within the
+district. \\
+\textbf{Preconditions} & The Administrator is logged into Website.
+
+The Administrator has appropriate permissions to manage job records. \\
+\textbf{Post Conditions} & Changes to job announcements are successfully
+saved to the database. \\
+\bottomrule()
+\end{longtable}
+
+\textbf{Normal Flow}
+
+\begin{itemize}
+\item
+  Administrator accesses the admin dashboard and selects the "Manage
+  Jobs" option.
+\item
+  System displays options: Create, Delete, Update, View job
+  announcements.
+\end{itemize}
+
+\textbf{Create Job Announcement:}
+
+\begin{itemize}
+\item
+  Administrator chooses "Create New Job" button.
+\item
+  System prompts for new job details.
+\item
+  Administrator fills details and submits.
+\item
+  System validates and saves the new announcement.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{Update Job Announcement:}
+
+\begin{itemize}
+\item
+  Administrator selects "Update".
+\item
+  System lists existing job announcements.
+\item
+  Administrator chooses announcement to update.
+\item
+  System displays editable fields.
+\item
+  Administrator modifies fields and submits
+\item
+  System validates and updates the announcement.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{View Job Announcement:}
+
+\begin{itemize}
+\item
+  Administrator selects "View".
+\item
+  System displays list of all job announcements.
+\end{itemize}
+
+\textbf{Delete Job Announcement:}
+
+\begin{itemize}
+\item
+  Administrator chooses "Delete".
+\item
+  System lists existing job announcements
+\item
+  Administrator selects announcement to delete.
+\item
+  System confirms deletion. e. Administrator confirms
+\item
+  System removes announcement. g. Confirmation message is displayed.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If admin enter invalid field's data the system displays an error message
+indicating that error.
+
+\textbf{Exception}
+
+If the input provided during job record creation or update is invalid,
+the system displays error messages and prompts the administrator to
+correct the input.
+
+If the administrator does not have appropriate permissions, the system
+denies access to the Manage job functionality and displays an error
+message.\\
+\hline
+\subsubsection{Web Admin Create Notification}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{Web Admin Create Notification}
+
+\hline
+\textbf{Actor} & Admin \\
+\textbf{Description} & This use case allows administrators to create
+notifications to inform users about important events, announcements, or
+updates related to the educational sector within the district. \\
+\textbf{Preconditions} & The Administrator is logged into Website.
+
+The Administrator has appropriate permissions to create notification. \\
+Post Conditions & The notification is successfully created and displayed
+to users.. \\
+\bottomrule()
+\end{longtable}
+
+\textbf{Normal Flow}
+
+\begin{itemize}
+\item
+  Administrator selects "Create Notification" in the admin dashboard.
+\item
+  System presents a form for notification creation.
+\item
+  Administrator fills in title, content, and other details.
+\item
+  Administrator selects target audience and scheduling options.
+\item
+  Administrator submits notification.
+\item
+  System validates and saves notification.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If the administrator wants to attach a file to the notification, they
+select the option to upload a file.
+
+\begin{itemize}
+\item
+  The system presents a file upload interface.
+\item
+  The administrator uploads the file.
+\item
+  The system verifies the file format and size.
+\item
+  The file is attached to the notification.
+\end{itemize}
+
+\textbf{Exception}
+
+If the administrator fails to fill in mandatory fields in the
+notification form, the system displays an error message prompting them
+to complete all required fields.
+
+If the uploaded file exceeds the maximum size limit or is of an
+unsupported format, the system notifies the administrator and prompts
+them to upload a different file.\\
+\hline
+
+\subsubsection{Web Admin Manage User Role}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2037}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7963}}@{}}
+
+\endhead
+\caption{Web Admin Manage User Role}
+
+\hline
+\textbf{Actor} & Web Admin \\
+\textbf{Description} & This use case enables administrators to manage
+user roles efficiently. Administrators can create, delete, update, and
+view user roles and assign to user. \\
+\textbf{Preconditions} & The web administrator is logged into Website.
+
+The Administrator has appropriate permissions to manage different user and their role. \\
+\textbf{Post Conditions} & Changes to user roles are successfully saved
+to the database. \\
+\bottomrule()
+\end{longtable}
+
+\textbf{Normal Flow}
+
+\begin{itemize}
+\item
+  Administrator accesses the admin dashboard and selects the "Manage User
+  Roles" option.
+\item
+  System displays options: Create, Delete, Update, View user roles.
+\end{itemize}
+
+\textbf{Create New user role:}
+
+\begin{itemize}
+\item
+  Administrator chooses "Add new user role".
+\item
+  System prompts for new user details, such as first name and last name and password and also assign role.
+\item
+  Administrator fills details and submits.
+\item
+  System validates and saves the new user with role.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{Update User Role:}
+
+\begin{itemize}
+\item
+  Administrator selects "Update".
+\item
+  System lists existing user with their roles.
+\item
+  Administrator chooses role to update.
+\item
+  System displays editable fields.
+\item
+  Administrator modifies fields and submits.
+\item
+  System validates and updates the user role.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{View Role:}
+
+\begin{itemize}
+\item
+  Administrator selects "View".
+\item
+  System displays list of all user with roles.
+\end{itemize}
+
+\textbf{Delete Role:}
+
+\begin{itemize}
+\item
+  Administrator chooses "Delete".
+\item
+  System lists existing user with their roles.
+\item
+  Administrator selects user to delete.
+\item
+  System confirms deletion.
+\item
+  Administrator confirms. System removes user.
+\item
+  Confirmation message is displayed.
+\end{itemize}
+
+\textbf{Alternative Flow}
+
+If admin enter invalid field's data the system displays an error message
+indicating that error.
+
+\textbf{Exception}
+
+If the administrator fails to fill in mandatory fields in the role
+creation form, the system displays an error message prompting them to
+complete all required fields.
+\\
+\hline
+
+

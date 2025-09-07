@@ -1,0 +1,524 @@
+
+
+
+\chapter{Testing}\label{chap5} 
+ \rhead{Chapter \thechapter: Testing}
+	       \lhead{}
+	       \cfoot{\thepage}
+	           \emph{This chapter explains how we tested the system to make sure it works as expected.In the testing phase, we aimed to ensure that our system is both functional and user-friendly by verifying each feature against specified requirements. We focused on evaluating inputs and outputs to simulate the user experience and assess system behavior under various conditions. Our testing covered a wide range of scenarios, including typical, edge, and unexpected cases, to evaluate how the system would perform in real-world use. Through detailed test cases, we identified and resolved issues, enhancing reliability and performance. This comprehensive testing process has helped us validate that the system is robust, meets user expectations, and is ready for deployment.}
+
+            \section{Testing Methodology}
+            We used black box testing, a method that checks what the system does without looking at the code inside. This way, we focus on whether the right outputs are produced when we give specific inputs, just as a user would experience it. We’ll go over the different test cases we created, the tools we used, and the results we found, including any problems and how we fixed them. Overall, this testing process helps confirm that the system is reliable and meets user needs.
+
+            \section{Test Cases}
+            The test cases for this project were carefully designed to validate the functionality, usability, and reliability of each component in the system. Each test case was developed to cover specific scenarios, including normal, boundary, and error conditions, ensuring that the system responds appropriately under various circumstances. By executing these test cases, we were able to systematically identify and address issues, improving the overall quality and performance of the system. This approach helped confirm that each feature meets the established requirements and is ready for deployment.
+
+            \subsection{Scenario: Admin Login with Invalid Credentials}
+            For invalid credentials during Admin login, the system checks if the entered username and password match existing records. If they do not, an error message is displayed, preventing unauthorized access. This validation ensures that only valid, recognized credentials can access the admin panel, enhancing system security
+\begin{table}[h]
+          
+\centering
+\caption{Admin Login with Invalid Credentials}
+\label{ch5_Tab1}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Admin login with invalid credentials \\
+\textbf {Test case}  & 01 \\
+\textbf {Test by}& Asia Sabil  \\
+\textbf {Description}& When attempting to log in with invalid credentials, the system will reject the input, prompting the user with an error message indicating incorrect username or password. All required fields must be correctly filled for successful authentication.  \\
+\textbf{Input} & username = admin-male@gmail.com , password = 123445662 \\
+
+\textbf {Expected Output}  & Admin should not be login \\
+\textbf {Actual Output}  & Admin not be login and displayed error message \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=4in]{Figures/testing/login with invalid credential.png}}
+    \caption{Admin Login with Invalid Credentials}
+    \label{Ch5-Fig1}
+\end{figure}
+
+\subsection{Scenario: Admin Login with Valid Credentials}
+In this test case when valid credentials are provided during Admin login, the system authenticates the user and grants access to the admin panel, enhancing system usability while maintaining security for authorized users only.
+
+\begin{table}[h]
+\centering
+\caption{Admin Login with Valid Credentials}
+\label{ch5_Tab2}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Admin login with valid credentials \\
+\textbf{Test case}  & 02 \\
+\textbf{Test by} & Asia Sabil \\
+\textbf{Description} & Verifying that the system allows access when valid username and password are entered, redirecting the user to the admin dashboard upon successful authentication. \\
+\textbf{Input} & username = admin-male@gmail.com, password = correct-12345 \\
+\textbf{Expected Output}  & Admin should successfully log in and be redirected to the dashboard. \\
+\textbf{Actual Output}  & Admin logged in successfully and was redirected to the dashboard. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textbf{Screenshot}  
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=4in]{Figures/testing/login with valid credentials.png}}
+    \caption{Admin Login with Valid Credentials}
+    \label{Ch5-Fig2}
+\end{figure}
+
+
+% \begin{figure}[H]
+%     \centering
+%     \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+%     \setlength{\fboxrule}{1pt} % Set the width of the border
+%     \fbox{\includegraphics[width=5in, height=4in]{Figures/testing/dashboard.png}}
+%     \caption{Admin Dashboard after logged in successfully}
+%     \label{Ch5-Fig3}
+% \end{figure}
+
+
+\subsection{Scenario: Add School with Invalid Fields}
+Admin attempts to add a school with incomplete or invalid information, the system should validate that all fields are filled in correctly and according to specified criteria. Missing or incorrect entries will prompt an error message, ensuring data integrity.
+
+
+\begin{table}[h]
+\centering
+\caption{Add School with Invalid Fields}
+\label{ch5_Tab3}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Add School with invalid fields \\
+\textbf{Test case}  & 03 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system’s response to missing or invalid fields when attempting to add a new school. The system should display validation errors if fields are left empty or invalid. All fields must be completed accurately for successful submission. \\
+\textbf{Input} & EMIS Code: 123, Name: (empty), password: (empty) \\
+\textbf{Expected Output}  & School should not be added, and error messages should prompt the user to fill in all required fields. \\
+\textbf{Actual Output}  & School was not added; error messages were displayed for all missing or invalid fields. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/create school with invalid.png}}
+    \caption{Add School with Invalid Fields}
+    \label{Ch5-Fig3}
+\end{figure}
+
+\subsection{Scenario: Add School with Valid Fields}
+When all required fields are correctly populated with valid data, the system will process the submission and register the school, confirming the addition of a new entry.
+
+\begin{table}[h]
+\centering
+\caption{Add School with Valid Fields}
+\label{ch5_Tab4}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Add School with valid fields \\
+\textbf{Test case}  & 04 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system's ability to successfully add a school when all fields are correctly filled in with valid information. Upon successful submission, the system should create a new school entry without any validation errors. \\
+
+\textbf{Input} & EMIS Code: 123456633, Name: City Boys High School, district: bagh, tehsil: dhirkot,  Password: 12345 \\
+\textbf{Expected Output}  & School should be successfully added, and a confirmation message should be displayed. \\
+\textbf{Actual Output}  & School was added successfully; confirmation message was displayed to the user. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3.5in]{Figures/testing/create school with valid success.png}}
+    \caption{Add School with Valid Fields}
+    \label{Ch5-Fig4}
+\end{figure}  
+
+
+\subsection{Scenario: Admin Transfer Employee with Invalid Fields}
+When attempting to transfer an employee to a school with an invalid EMIS code, the system should validate that the entered code is correct and that all required fields are filled in.
+
+\begin{table}[h]
+\centering
+\caption{Admin Transfer Employee with Invalid Fields}
+\label{ch5_Tab5}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Transfer Employee with Invalid Fields \\
+\textbf{Test case}  & 05 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system's response when attempting to transfer an employee with an invalid EMIS code and ensuring that all required fields are correctly filled in. The system should display validation errors if any fields are invalid or missing. \\
+\textbf{Input} & EMIS Code: (invalid emis code), Transfer Date: 2024-11-01, Reason: (empty), order NO (empty) \\
+\textbf{Expected Output}  & Employee should not be transferred, and error messages should indicate the invalid EMIS code and missing fields. \\
+\textbf{Actual Output}  & Employee was not transferred; error messages were displayed for the invalid EMIS code and missing fields. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=3in]{Figures/testing/transfer employee invalid.png}}
+    \caption{Transfer Employee with Invalid Fields}
+    \label{Ch5-Fig5}
+\end{figure}
+
+\subsection{Scenario: Admin Transfer Employee with Valid Fields}
+With valid and complete information, the system should process the employee transfer successfully..
+
+\begin{table}[h]
+\centering
+\caption{Admin Transfer Employee with Valid Fields}
+\label{ch5_Tab6}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Transfer Employee with Valid Fields \\
+\textbf{Test case}  & 06 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system's ability to successfully transfer an employee when all fields are correctly filled in with valid information. Upon successful submission, the system should process the transfer without any validation errors. \\
+\textbf{Input} & EMIS Code: 123456, Employee ID: E123, Transfer Date: 2024-11-01, Reason: Promotion \\ 
+\textbf{Expected Output}  & Employee should be successfully transferred, and a confirmation message should be displayed. \\
+\textbf{Actual Output}  & Employee was transferred successfully; a confirmation message was displayed to the user. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3.5in]{Figures/testing/transfer employee valid.png}}
+    \caption{  Transfer Employee with Valid Fields}
+    \label{Ch5-Fig6}
+\end{figure}
+
+\subsection{Scenario: Admin Promote Employee with Invalid Fields}
+When promoting an employee with invalid details, such as identical current and new designations, the system should verify all fields for accuracy and suitability.
+
+\begin{table}[h]
+\centering
+\caption{Admin Promote Employee with Invalid Fields}
+\label{ch5_Tab7}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Promote Employee with Invalid Fields \\
+\textbf{Test case}  & 07 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system’s response when attempting to promote an employee with invalid designations. If the current designation and new designation are the same, the system should reject the request and prompt for valid designations. All other required fields must also be filled. \\
+\textbf{Input} & Current Designation: Librarian, New Designation: Librarian, Date  of Promotion: current date 
+order no: (empty)\\ 
+\textbf{Expected Output}  & Promotion should not be processed, and an error message should be displayed. \\
+\textbf{Actual Output}  & Promotion was not processed; error messages were displayed for invalid designations and any missing fields. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+ \textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/promote employee with invalid fields.png}}
+    \caption{  Promote Employee with Invalid Fields}
+    \label{Ch5-Fig7}
+\end{figure}
+
+\subsection{Scenario: Admin Promote Employee with Valid Fields}
+Given valid entries, the system should approve the promotion, checking that all fields and designations are appropriate.. 
+
+
+\begin{table}[h]
+\centering
+\caption{Admin Promote Employee with Valid Fields}
+\label{ch5_Tab8}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Promote Employee with Valid Fields \\
+\textbf{Test case}  & 08 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system's ability to successfully promote an employee when all fields are correctly filled in with valid information. Upon successful submission, the system should update the employee's designation appropriately. \\
+\textbf{Input} &  Current Designation: librarian, New Designation: Clerk, Date of Promotion: current date, order no: 554 \\ 
+\textbf{Expected Output}  & Promotion should be successfully processed, and displayed indicating the employee's new designation. \\
+\textbf{Actual Output}  & Promotion was processed successfully; a confirmation message was displayed to the user. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+ \textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/promote employee with valid.png}}
+    \caption{  Promote Employee with Valid Fields}
+    \label{Ch5-Fig8}
+\end{figure}
+\subsection{Scenario: Admin Change Password with Invalid Fields}
+When an admin attempts to change the password with an invalid current password, the system should validate the entered credentials. If the current password does not match the existing password, or new password same with current password an error message should be displayed.
+
+\begin{table}[h]
+\centering
+\caption{Admin Change Password with Invalid Fields}
+\label{ch5_Tab9}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Change Password with Invalid Fields \\
+\textbf{Test case}  & 09 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system’s response when the admin attempts to change the password using an invalid current password. The system should display an error message indicating that the current password does not match. \\
+\textbf{Input} & Current Password: 12345, New Password: 12345, Confirm New Password: 12345 \\
+\textbf{Expected Output}  & The password change should not be processed, and an error message should inform the user that the current password is incorrect. \\
+\textbf{Actual Output}  & Password change was not successfully. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/change password with invalid.png}}
+    \caption{  Admin Change Password with Invalid Fields}
+    \label{Ch5-Fig9}
+\end{figure}
+
+\subsection{Scenario: Admin Change Password with Valid Fields}
+The system should validate the current password and apply the new one, provided it meets the specified criteria.
+
+\begin{table}[h]
+\centering
+\caption{Admin Change Password with Valid Fields}
+\label{ch5_Tab10}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Change Password with Valid Fields \\
+\textbf{Test case}  & 10 \\
+\textbf{Test by} & Moomna Siddique \\
+\textbf{Description} & Testing the system's response when the admin changes the password using valid current and new passwords. The new password must meet the security criteria and match the confirmation password. \\
+\textbf{Input} & Current Password: correct-password, New Password: new-valid-password123, Confirm New Password: new-valid-password123 \\
+\textbf{Expected Output}  & The password should be successfully changed, and a confirmation message should be displayed to the user. \\
+\textbf{Actual Output}  & Password change was successful; confirmation message displayed indicating the password has been changed. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+ \textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3.5in]{Figures/testing/change password with valid.png}}
+    \caption{  Admin Change Password with Valid Fields}
+    \label{Ch5-Fig10}
+\end{figure}
+
+\subsection{Scenario: School Admin Add Yearly Census with Invalid Fields}
+When a school admin attempts to add a multi step yearly census with incomplete or invalid information, the system should validate that all required fields are filled in correctly. If any fields are missing or invalid, error messages should be displayed to prompt the admin to correct the entries.
+
+
+\begin{table}[h]
+\centering
+\caption{School Admin Add Yearly Census with Invalid Fields}
+\label{ch5_Tab11}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Add Yearly Census with Invalid Fields \\
+\textbf{Test case}  & 11 \\
+\textbf{Test by} & Asia Sabil \\
+\textbf{Description} & Testing the system’s response when the school admin adds a yearly census with missing or invalid fields. The system should validate input and display error messages, ensuring all required fields are completed accurately. \\
+\textbf{Input} & EMIS code: (empty), type of institution: (empty), Name of Institution (empty), other fields: (empty), \\
+\textbf{Expected Output}  & Yearly census should not be added, and error messages should prompt the user to fill in all required fields correctly. \\
+\textbf{Actual Output}  & Yearly census was not added; error messages were displayed for all missing or invalid fields. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/yearly census invalid.png}}
+    \caption{School Admin add yearly census with Invalid fields}
+    \label{Ch5-Fig11}
+\end{figure}
+
+
+\subsection{Scenario: School Admin Add Yearly Census with Valid Fields}
+School admin adds a yearly census with complete and valid information, the system should accept the data and successfully create a new census entry.
+
+\begin{table}[h]
+\centering
+\caption{School Admin Add Yearly Census with Valid Fields}
+\label{ch5_Tab12}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Add Yearly Census with Valid Fields \\
+\textbf{Test case}  & 12 \\
+\textbf{Test by} & Asia Sabil \\
+\textbf{Description} & Testing the system's ability to successfully add a yearly census when all required fields are filled in correctly with valid information. Upon successful submission, the system should create a new yearly census entry without any validation errors. \\
+\textbf{Input} & EMIS code: (42522231), Name of Institution (City Boys High School), other fields: (valid fields), \\
+\textbf{Expected Output}  & Yearly census should be successfully added. \\
+\textbf{Actual Output}  & Yearly census was added successfully and display success message \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5.5in, height=4in]{Figures/testing/yearly census valid.png}}
+    \caption{  Admin add yearly census with Valid fields }
+    \label{Ch5-Fig12}
+\end{figure}
+
+\subsection{Scenario: Admin Create Employee with Invalid Fields}
+School admin attempting to create a new employee, the system should validate that all required fields are filled in correctly. If any fields are left empty or contain invalid data. 
+\begin{table}[h]
+\centering
+\caption{Admin Create Employee with Invalid Fields}
+\label{ch5_Tab13}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Create Employee with Invalid Fields \\
+\textbf{Test case}  & 13 \\
+\textbf{Test by} & Asia Sabil \\
+\textbf{Description} & Testing the system's response when attempting to create an employee without filling all required fields. The system should display validation error messages for each missing or invalid field, ensuring that all necessary information is provided before submission. \\
+\textbf{Input} & Full name: (empty), Email: (empty), father name: (empty), other fields: (empty) \\
+\textbf{Expected Output}  & The employee should not be created, and error messages should prompt the user to fill in all required fields. \\
+\textbf{Actual Output}  & Employee was not created; error messages were displayed for all missing fields. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/create employee invalid.png}}
+    \caption{  Admin Create  Employee with Invalid Fields }
+    \label{Ch5-Fig13}
+\end{figure}
+
+\subsection{Scenario: Admin Create Employee with Valid Fields}
+By registering a new employee with complete and accurate information, the system should successfully create a new entry. This ensures that all required fields meet the set criteria, maintaining data accuracy and integrity in the process.
+
+\begin{table}[h]
+\centering
+\caption{Admin Create Employee with Valid Fields}
+\label{ch5_Tab14}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Create Employee with Valid Fields \\
+\textbf{Test case}  & 14 \\
+\textbf{Test by} & Asia Sabil \\
+\textbf{Description} & Testing the system's ability to successfully create an employee when all required fields are correctly filled in with valid information. Upon successful submission, the system should create a new employee entry without any validation errors. \\
+\textbf{Input} & Full Name: John Doe, Email: john.doe@example.com, Father Name: Richard Doe, other fields (valid fields) \\
+\textbf{Expected Output}  & The employee should be successfully created, and a confirmation message should be displayed. \\
+\textbf{Actual Output}  & Employee was created successfully; confirmation message was displayed to the user. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/employee created valid.png}}
+    \caption{  Admin  Create  Employee With Valid Fields }
+    \label{Ch5-Fig14}
+\end{figure}
+
+\subsection{Scenario: Admin Add Employee Subject with Valid Fields}
+When an admin adds a subject for an employee with complete and valid information, the system should successfully associate the subject with the employee. This ensures that the data integrity is maintained and that the subject information is accurately recorded.
+
+\begin{table}[h]
+\centering
+\caption{Admin Add Employee Subject with Valid Fields}
+\label{ch5_Tab15}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Add Employee Subject with Valid Fields \\
+\textbf{Test case}  & 15 \\
+\textbf{Test by} & Asia Sabil \\
+\textbf{Description} & Testing the system's ability to successfully add a subject to an employee's profile when all required fields are correctly filled in with valid information. Upon successful submission, the system should associate the subject with the employee without any validation errors. \\
+\textbf{Input} &  Subject Name: Math, Class: 5, Number of Periods per Week: 12 \\
+\textbf{Expected Output}  & The subject should be successfully added to the employee's profile, and a confirmation message should be displayed. \\
+\textbf{Actual Output}  & Subject was added successfully; confirmation message was displayed to the user. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3in]{Figures/testing/subject taught valid fields.png}}
+    \caption{  Admin  add  Employee Subject with Valid Fields }
+    \label{Ch5-Fig15}
+\end{figure}
+
+\subsection{Scenario: Admin add Employee Service Training with Valid Fields}
+When adding service training for an employee with complete and valid information, the system should successfully record the training details.
+
+\begin{table}[h]
+\centering
+\caption{Admin add Employee Service Training with Valid Fields}
+\label{ch5_Tab16}
+\begin{tabular}{p{4cm}p{10cm}}\toprule
+\textbf{Name}  & Add Employee Service Training with Valid Fields \\
+\textbf{Test case}  & 16 \\
+\textbf{Test by} & Asia Sabil \\
+\textbf{Description} & Testing the system's ability to successfully add service training for an employee when all required fields are correctly filled in with valid information. Upon successful submission, the system should record the training details without any validation errors. \\
+\textbf{Input} & Title: Workshoo, Year: 2017, Duration: Valid duration, other fields (valid fields) \\
+\textbf{Expected Output}  & Service training should be successfully added, and a confirmation message should be displayed. \\
+\textbf{Actual Output}  & Service training was added successfully; confirmation message was displayed to the user. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Screenshot}
+\begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt} % Set padding inside the box to zero
+    \setlength{\fboxrule}{1pt} % Set the width of the border
+    \fbox{\includegraphics[width=5in, height=3.5in]{Figures/testing/service training 2.png}}
+    \caption{  Admin  add Employee Service Training }
+    \label{Ch5-Fig16}
+\end{figure}
+\newpage
+Chapter 5 offered a comprehensive analysis and testing of the core functionalities within the system. Through a series of rigorous tests, we verified that the system met the specified requirements, ensuring its reliability, accuracy, and robust user security. The testing process involved thoroughly examining various scenarios, including both valid and invalid inputs, to confirm that the system behaves as intended. These tests not only validated the system's performance but also contributed to refining its overall functionality, enhancing its usability, and ensuring that it meets the needs of its users effectively.

@@ -1,0 +1,223 @@
+% ******************************************************************************************%**********************
+% Author  : 
+% ***************************************************************************%
+%%% For print copies
+%% set 'singlespace' option to set entire thesis to single space, and define "\printmode" to remove all hyperlinks for printed copies of the thesis. Delete all output files before changing this mode -- it will turn hyperref package on and off
+%\newcommand{\printmode}{}
+%%% For the electronic copy, use doublespacing, define "\proquestmode" to use outlined links, instead of colored links. 
+\documentclass[a4paper,12pt]{wubthesis}
+% \documentclass[a4paper,12pt]{pieasthesis}
+
+\makeatletter %only needed in preamble
+\renewcommand\Huge{\@setfontsize\Huge{24pt}{18}}
+\renewcommand\huge{\@setfontsize\huge{22pt}{18}}
+\renewcommand\LARGE{\@setfontsize\LARGE{20pt}{18}}
+\renewcommand\Large{\@setfontsize\Large{16pt}{18}}
+\renewcommand\large{\@setfontsize\large{14pt}{18}}
+\renewcommand\normalsize{\@setfontsize\normalsize{12pt}{18}}
+
+\renewcommand\small{\@setfontsize\small{11pt}{18}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{10pt}{18}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{8pt}{18}}
+\renewcommand\tiny{\@setfontsize\tiny{6pt}{18}}
+\makeatother
+
+\makeatletter
+\newcommand\thefontsize[1]{{#1 The current font size is: \f@size pt\par}}
+\makeatother
+
+
+
+\newcommand{\proquestmode}{} %\printmode or \proquestmode
+\title{Project Title}
+
+\author{Student Name}
+\adviser{Supervisor Name}  %replace with the full name of 
+\department{Department Name}
+\degreeprefix{Bachelors}
+\degree{Computer Science/Data Science}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+    \renewcommand{\topfraction}{0.85}	% max fraction of floats at top                 ????
+    \renewcommand{\bottomfraction}{0.6}	% max fraction of floats at bottom
+
+    \renewcommand{\dbltopfraction}{0.66}	% fit big float above 2-col. text
+    \renewcommand{\textfraction}{0.15}	% allow minimal text w. figs
+    %   Parameters for FLOAT pages (not text pages):
+    \renewcommand{\floatpagefraction}{0.66}	% require fuller float pages
+	% N.B.: floatpagefraction MUST be less than topfraction !!
+    \renewcommand{\dblfloatpagefraction}{0.66}	% require fuller float pages
+
+\usepackage{graphicx,verbatim,amsmath,multirow,longtable,booktabs,epsfig,epstopdf,multicol}
+\setlength{\LTcapwidth}{\textwidth}
+\usepackage[top=1in, bottom=1in, left=1.5in, right=1in]{geometry}
+
+\newcommand*{\doi}[1]{\href{http://dx.doi.org/#1}{doi: #1}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Printed vs. online formatting
+\ifdefined\printmode
+% Printed copy
+% url package understands urls (with proper line-breaks) without hyperlinking them
+\usepackage{url}
+\else
+\ifdefined\proquestmode
+\usepackage{hyperref}
+\hypersetup{bookmarksnumbered}
+\makeatletter                             %???
+\hypersetup{pdftitle=\@title,pdfauthor=\@author}
+\makeatother
+
+\else
+\usepackage{hyperref}
+\hypersetup{colorlinks,bookmarksnumbered}
+
+% copy the already-set title and author to use in the pdf properties
+\makeatletter
+\hypersetup{pdftitle=\@title,pdfauthor=\@author}
+\makeatother
+
+% make the page number rather than the text be the link for ToC entries
+%\hypersetup{linktocpage}
+\fi % proquest or online formatting
+\fi % printed or online formatting
+\usepackage{sectsty}
+\subsectionfont{\fontfamily{phv}\itshape\normalsize}
+\subsubsectionfont{\normalsize}
+\sectionfont{\large}
+%\subsectionfont{\sffamily\itshape}
+\setcounter{secnumdepth}{3} 
+\setcounter{tocdepth}{3}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+%%%% Define commands
+\newenvironment{indenttext}{
+    \begin{list}{}{ \itemsep 0in \itemindent 0in
+    \labelsep 0in \labelwidth 0in
+    \listparindent 0in
+    \topsep 0in \partopsep 0in \parskip 0in \parsep 0in
+    \leftmargin 1em \rightmargin 0in
+    \raggedright
+    }
+    \item
+  }
+  {\end{list}}
+
+% another environment that's an indented list, with no spaces between items -- if we want multiple items/lines. Useful in tables. Use \item inside the environment.
+% 	\raggedright makes them left aligned instead of justified
+\newenvironment{indentlist}{
+    \begin{list}{}{ \itemsep 0in \itemindent 0in
+    \labelsep 0in \labelwidth 0in
+    \listparindent 0in
+    \topsep 0in \partopsep 0in \parskip 0in \parsep 0in
+    \leftmargin 1em \rightmargin 0in
+    \raggedright
+    }
+
+  }
+  {\end{list}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+
+\usepackage{amsmath}
+\usepackage{lipsum}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{geometry}
+\usepackage{upgreek} % for Tau
+\usepackage{hyperref}
+\usepackage[toc,page]{appendix}
+% \usepackage[title]{appendix}
+
+\usepackage[inline]{enumitem}   
+\makeatletter
+% This command ignores the optional argument for itemize and enumerate lists
+\newcommand{\inlineitem}[1][]{%
+\ifnum\enit@type=\tw@
+    {\descriptionlabel{#1}}
+  \hspace{\labelsep}%
+\else
+  \ifnum\enit@type=\z@
+       \refstepcounter{\@listctr}\fi
+    \quad\@itemlabel\hspace{\labelsep}%
+\fi}
+
+\usepackage{mwe}
+\usepackage{subfig}
+\usepackage{dsfont}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{mathtools,xparse}
+\usepackage{graphicx}
+
+\usepackage{array}
+\usepackage{epstopdf}
+\usepackage{cite}
+\usepackage{nomencl}
+\usepackage[title]{appendix}
+\addtolength{\headheight}{\baselineskip}
+\usepackage{booktabs}
+\usepackage{bigstrut}
+\usepackage{float}
+
+\usepackage{fp}
+\usepackage{xstring}
+\usepackage{enumerate}
+\usepackage{rotating}
+\usepackage{color}
+
+
+  \newtheorem{theorem}{Theorem}
+  \newtheorem{algorithm}{Algorithm}
+  \newtheorem{lemma}{Lemma}
+  \newtheorem{proposition}{Proposition}
+  \newtheorem{problem}{Problem}
+  \newtheorem{corollary}{Corollary}
+  \newtheorem{definition}{Definition}
+  \newtheorem{remark}{Remark}
+  \newtheorem{example}{Example}
+  \newtheorem{assumption}{Assumption}
+
+\usepackage{fancyhdr}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\NewDocumentCommand{\normL}{ s O{} m }{%
+  \IfBooleanTF{#1}{\norm*{#3}}{\norm[#2]{#3}}_{L_2(\Omega)}%
+}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1\baselineskip}{0.5\baselineskip}
+
+\titleformat{\chapter}[display]  
+{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}  
+\titlespacing*{\chapter}{5pt}{-25pt}{25pt} 
+
+\begin{document}
+\makefrontmatter
+\pagestyle{fancy}
+\titleformat{\chapter}
+% {\flushright\normalfont\LARGE\bfseries}{\thechapter}{1em}{}
+% {\flushleft\normalfont\LARGE\bfseries}{\thechapter}{1em}{}
+{\centering\normalfont\LARGE\bfseries}{\thechapter}{1em}{}
+\include{CHAPTERS/Chapter-1/Chapter-1}
+\include{CHAPTERS/Chapter-2/Chapter-2}
+\include{CHAPTERS/Chapter-3/Chapter-3}
+\include{CHAPTERS/Chapter-4/Chapter-4}
+\include{CHAPTERS/Chapter-5/Chapter-5}
+\include{CHAPTERS/Chapter-6/Chapter-6}
+\pagestyle{plain}
+\titleformat{\chapter}
+{\normalfont\LARGE\bfseries\centering}{\thechapter}{1em}{}
+\renewcommand{\bibname}{References}
+% \cleardoublepage
+% \phantomsection
+\addcontentsline{toc}{chapter}{References}
+% \bibliographystyle{IEEEtr}
+% \bibliography{References}
+\bibliographystyle{unsrt}
+% \bibliographystyle{unsrt}
+\bibliography{References}
+% \begin{appendices}
+% \chapter{Some Appendix}
+% The contents...
+% \end{appendices}
+\end{document}
+

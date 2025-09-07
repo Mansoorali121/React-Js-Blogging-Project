@@ -1,0 +1,122 @@
+.follow-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.follow-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Size variants */
+.follow-button.small {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.follow-button.medium {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.follow-button.large {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* Follow state - not following */
+.follow-button.not-following.light {
+  background-color: #007bff;
+  border-color: #007bff;
+  color: white;
+}
+
+.follow-button.not-following.light:hover:not(:disabled) {
+  background-color: #0056b3;
+  border-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+.follow-button.not-following.dark {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: white;
+}
+
+.follow-button.not-following.dark:hover:not(:disabled) {
+  background-color: #0b5ed7;
+  border-color: #0b5ed7;
+  transform: translateY(-1px);
+}
+
+/* Follow state - following */
+.follow-button.following.light {
+  background-color: white;
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.follow-button.following.light:hover:not(:disabled) {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: white;
+}
+
+.follow-button.following.light:hover:not(:disabled) .follow-icon::before {
+  content: "×";
+}
+
+.follow-button.following.light:hover:not(:disabled)::after {
+  content: "Unfollow";
+  position: absolute;
+  margin-left: 1rem;
+}
+
+.follow-button.following.dark {
+  background-color: transparent;
+  border-color: #20c997;
+  color: #20c997;
+}
+
+.follow-button.following.dark:hover:not(:disabled) {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: white;
+}
+
+/* Icons */
+.follow-icon {
+  font-size: 0.875em;
+  font-weight: bold;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .follow-button.medium {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .follow-button.large {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
