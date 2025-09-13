@@ -17,13 +17,14 @@ import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Profile from './pages/Profile';
-import CreateBlog from './pages/CreateBlog';
 import EditBlog from './pages/EditBlog';
 import UserProfile from './components/UserProfile';
 import UserSearch from './components/UserSearch';
 import AdminDashboard from './pages/AdminDashboard';
+import Contact from './pages/Contact';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import AdminRoute from './components/auth/AdminRoute';
+import WriterRoute from './components/auth/WriterRoute';
 import GlobalStyles from './styles/GlobalStyles';
 
 // Create a query client
@@ -59,6 +60,7 @@ function App() {
                   <Route path="/reset-password/:token" element={<ResetPassword />} />
                   <Route path="/user/:username" element={<UserProfile />} />
                   <Route path="/profile/:userId" element={<UserProfile />} />
+                  <Route path="/contact" element={<Contact />} />
 
                   {/* Protected Routes */}
                   <Route
@@ -78,35 +80,27 @@ function App() {
                     }
                   />
                   <Route
-                    path="/create-blog"
-                    element={
-                      <ProtectedRoute>
-                        <CreateBlog />
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
                     path="/blog-editor"
                     element={
-                      <ProtectedRoute>
+                      <WriterRoute>
                         <BlogEditor />
-                      </ProtectedRoute>
+                      </WriterRoute>
                     }
                   />
                   <Route
                     path="/blog-editor/:slug"
                     element={
-                      <ProtectedRoute>
+                      <WriterRoute>
                         <BlogEditor />
-                      </ProtectedRoute>
+                      </WriterRoute>
                     }
                   />
                   <Route
                     path="/edit-blog/:id"
                     element={
-                      <ProtectedRoute>
+                      <WriterRoute>
                         <EditBlog />
-                      </ProtectedRoute>
+                      </WriterRoute>
                     }
                   />
 

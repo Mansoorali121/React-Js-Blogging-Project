@@ -43,8 +43,8 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['user', 'admin'],
-    default: 'user'
+    enum: ['visitor', 'user', 'admin'],
+    default: 'visitor'
   },
   isActive: {
     type: Boolean,

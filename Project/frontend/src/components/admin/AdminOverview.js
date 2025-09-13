@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 
 const AdminOverview = ({ stats }) => {
@@ -38,6 +39,48 @@ const AdminOverview = ({ stats }) => {
     <div>
       <h1 style={{ color: theme.colors.text, marginBottom: '2rem' }}>Admin Overview</h1>
 
+      {/* Pending Posts Alert */}
+      {stats.blogs.pending > 0 && (
+        <div style={{
+          backgroundColor: '#fff3cd',
+          border: '1px solid #ffeaa7',
+          borderRadius: '8px',
+          padding: '1rem',
+          marginBottom: '2rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <i className="fas fa-exclamation-triangle" style={{ color: '#f39c12', fontSize: '1.2rem' }}></i>
+            <div>
+              <div style={{ fontWeight: '600', color: '#856404', marginBottom: '0.25rem' }}>
+                Action Required
+              </div>
+              <div style={{ color: '#856404' }}>
+                {stats.blogs.pending} blog post{stats.blogs.pending > 1 ? 's' : ''} awaiting your approval
+              </div>
+            </div>
+          </div>
+          <Link 
+            to="/admin/pending"
+            style={{
+              background: '#f39c12',
+              color: 'white',
+              padding: '0.5rem 1rem',
+              borderRadius: '6px',
+              textDecoration: 'none',
+              fontWeight: '500',
+              transition: 'background 0.3s ease'
+            }}
+            onMouseEnter={(e) => e.target.style.background = '#e67e22'}
+            onMouseLeave={(e) => e.target.style.background = '#f39c12'}
+          >
+            Review Now
+          </Link>
+        </div>
+      )}
+
       {/* Stats Cards */}
       <div style={{ display: 'flex', marginBottom: '2rem', gap: '1rem' }}>
         <div style={statCardStyle}>
@@ -51,6 +94,42 @@ const AdminOverview = ({ stats }) => {
         <div style={statCardStyle}>
           <h3 style={{ color: theme.colors.text, margin: '0 0 0.5rem 0' }}>Published</h3>
           <div style={statNumberStyle}>{stats.blogs.published}</div>
+        </div>
+        <div style={{
+          ...statCardStyle,
+          backgroundColor: stats.blogs.pending > 0 ? '#fff3cd' : theme.colors.surface,
+          border: stats.blogs.pending > 0 ? '1px solid #ffeaa7' : `1px solid ${theme.colors.border}`
+        }}>
+          <h3 style={{ 
+            color: stats.blogs.pending > 0 ? '#856404' : theme.colors.text, 
+            margin: '0 0 0.5rem 0',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.5rem'
+          }}>
+            {stats.blogs.pending > 0 && <i className="fas fa-clock"></i>}
+            Pending Posts
+          </h3>
+          <div style={{
+            ...statNumberStyle,
+            color: stats.blogs.pending > 0 ? '#f39c12' : theme.colors.primary
+          }}>
+            {stats.blogs.pending}
+          </div>
+          {stats.blogs.pending > 0 && (
+            <Link 
+              to="/admin/pending"
+              style={{
+                fontSize: '0.8rem',
+                color: '#f39c12',
+                textDecoration: 'none',
+                fontWeight: '500'
+              }}
+            >
+              Review →
+            </Link>
+          )}
         </div>
         <div style={statCardStyle}>
           <h3 style={{ color: theme.colors.text, margin: '0 0 0.5rem 0' }}>Comments</h3>

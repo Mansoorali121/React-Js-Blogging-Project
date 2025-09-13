@@ -19,16 +19,16 @@ export const ThemeProvider = ({ children }) => {
 
   const theme = {
     colors: {
-      primary: isDarkMode ? '#bb86fc' : '#6200ee',
-      secondary: isDarkMode ? '#03dac6' : '#018786',
+      primary: isDarkMode ? '#bb86fc' : '#667eea',
+      secondary: isDarkMode ? '#03dac6' : '#764ba2',
       background: isDarkMode ? '#121212' : '#ffffff',
-      surface: isDarkMode ? '#1e1e1e' : '#f5f5f5',
-      text: isDarkMode ? '#ffffff' : '#000000',
-      textSecondary: isDarkMode ? '#b3b3b3' : '#666666',
-      border: isDarkMode ? '#333333' : '#e0e0e0',
-      error: '#cf6679',
-      success: '#4caf50',
-      warning: '#ff9800',
+      surface: isDarkMode ? '#1e1e1e' : '#f8fafc',
+      text: isDarkMode ? '#ffffff' : '#1a202c',
+      textSecondary: isDarkMode ? '#b3b3b3' : '#4a5568',
+      border: isDarkMode ? '#333333' : '#e2e8f0',
+      error: '#e53e3e',
+      success: '#38a169',
+      warning: '#d69e2e',
     },
     spacing: {
       xs: '0.25rem',

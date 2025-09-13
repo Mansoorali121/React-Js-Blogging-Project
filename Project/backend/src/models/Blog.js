@@ -36,7 +36,7 @@ const blogSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['draft', 'published', 'archived'],
+    enum: ['draft', 'pending', 'published', 'rejected', 'archived'],
     default: 'draft'
   },
   publishedAt: {
@@ -87,7 +87,18 @@ const blogSchema = new mongoose.Schema({
   seoKeywords: [{
     type: String,
     trim: true
-  }]
+  }],
+  approvedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  },
+  approvedAt: {
+    type: Date
+  },
+  rejectionReason: {
+    type: String,
+    maxlength: 500
+  }
 }, {
   timestamps: true
 });

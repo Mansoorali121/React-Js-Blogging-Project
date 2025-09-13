@@ -8,18 +8,19 @@ const GlobalStyles = createGlobalStyle`
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', 'Oxygen',
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
       sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    line-height: 1.6;
+    line-height: 1.7;
     transition: background-color 0.3s ease, color 0.3s ease;
+    font-weight: 400;
   }
 
   body.light-theme {
-    background-color: #ffffff;
-    color: #000000;
+    background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+    color: #1a202c;
   }
 
   body.dark-theme {
@@ -71,34 +72,46 @@ const GlobalStyles = createGlobalStyle`
   }
 
   .btn-primary {
-    background-color: #6200ee;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
   }
 
   .btn-primary:hover {
-    background-color: #5500d8;
-    transform: translateY(-2px);
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
   }
 
   .btn-secondary {
-    background-color: #018786;
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
     color: white;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(56, 161, 105, 0.4);
   }
 
   .btn-secondary:hover {
-    background-color: #016665;
-    transform: translateY(-2px);
+    background: linear-gradient(135deg, #2f855a 0%, #276749 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(56, 161, 105, 0.5);
   }
 
   .btn-outline {
     background-color: transparent;
-    border: 2px solid #6200ee;
-    color: #6200ee;
+    border: 2px solid #667eea;
+    color: #667eea;
+    border-radius: 50px;
+    font-weight: 600;
   }
 
   .btn-outline:hover {
-    background-color: #6200ee;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
   }
 
   .btn-danger {
@@ -188,26 +201,46 @@ const GlobalStyles = createGlobalStyle`
 
   /* Card Styles */
   .card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
-    transition: all 0.3s ease;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    position: relative;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px 16px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
   }
 
   .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .card:hover::before {
+    opacity: 1;
   }
 
   body.dark-theme .card {
-    background-color: #1e1e1e;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(145deg, #1a202c 0%, #2d3748 100%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border-color: rgba(74, 85, 104, 0.5);
   }
 
   body.dark-theme .card:hover {
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   }
 
   /* Grid Styles */

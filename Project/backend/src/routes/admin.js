@@ -6,6 +6,121 @@ const { adminAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
+// @route   GET /api/admin/pending-posts
+// @desc    Get all pending posts for approval
+// @access  Private (Admin only)
+router.get('/pending-posts', adminAuth, async (req, res) => {
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+
+    const pendingPosts = await Blog.find({ status: 'pending' })
+      .populate('author', 'username firstName lastName email')
+      .select('title excerpt content category tags createdAt readTime featuredImage')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    const totalPending = await Blog.countDocuments({ status: 'pending' });
+    const totalPages = Math.ceil(totalPending / limit);
+
+    res.json({
+      posts: pendingPosts,
+      pagination: {
+        current: page,
+        total: totalPending,
+        totalPages,
+        hasNext: page < totalPages,
+        hasPrev: page > 1
+      }
+    });
+  } catch (error) {
+    console.error('Get pending posts error:', error);
+    res.status(500).json({ message: 'Server error while fetching pending posts' });
+  }
+});
+
+// @route   PUT /api/admin/approve-post/:id
+// @desc    Approve a pending post
+// @access  Private (Admin only)
+router.put('/approve-post/:id', adminAuth, async (req, res) => {
+  try {
+    const post = await Blog.findById(req.params.id);
+    
+    if (!post) {
+      return res.status(404).json({ message: 'Post not found' });
+    }
+
+    if (post.status !== 'pending') {
+      return res.status(400).json({ message: 'Post is not pending approval' });
+    }
+
+    post.status = 'published';
+    post.publishedAt = new Date();
+    post.approvedBy = req.user.id;
+    post.approvedAt = new Date();
+
+    await post.save();
+
+    res.json({ 
+      message: 'Post approved and published successfully',
+      post: {
+        _id: post._id,
+        title: post.title,
+        status: post.status,
+        publishedAt: post.publishedAt
+      }
+    });
+  } catch (error) {
+    console.error('Approve post error:', error);
+    res.status(500).json({ message: 'Server error while approving post' });
+  }
+});
+
+// @route   PUT /api/admin/reject-post/:id
+// @desc    Reject a pending post
+// @access  Private (Admin only)
+router.put('/reject-post/:id', adminAuth, async (req, res) => {
+  try {
+    const { reason } = req.body;
+    
+    if (!reason || reason.trim().length === 0) {
+      return res.status(400).json({ message: 'Rejection reason is required' });
+    }
+
+    const post = await Blog.findById(req.params.id);
+    
+    if (!post) {
+      return res.status(404).json({ message: 'Post not found' });
+    }
+
+    if (post.status !== 'pending') {
+      return res.status(400).json({ message: 'Post is not pending approval' });
+    }
+
+    post.status = 'rejected';
+    post.rejectionReason = reason;
+    post.approvedBy = req.user.id;
+    post.approvedAt = new Date();
+
+    await post.save();
+
+    res.json({ 
+      message: 'Post rejected successfully',
+      post: {
+        _id: post._id,
+        title: post.title,
+        status: post.status,
+        rejectionReason: post.rejectionReason
+      }
+    });
+  } catch (error) {
+    console.error('Reject post error:', error);
+    res.status(500).json({ message: 'Server error while rejecting post' });
+  }
+});
+
 // @route   GET /api/admin/stats
 // @desc    Get admin dashboard statistics
 // @access  Private (Admin only)
@@ -15,6 +130,8 @@ router.get('/stats', adminAuth, async (req, res) => {
     const totalBlogs = await Blog.countDocuments();
     const publishedBlogs = await Blog.countDocuments({ status: 'published' });
     const draftBlogs = await Blog.countDocuments({ status: 'draft' });
+    const pendingBlogs = await Blog.countDocuments({ status: 'pending' });
+    const rejectedBlogs = await Blog.countDocuments({ status: 'rejected' });
     const totalComments = await Comment.countDocuments();
     const flaggedComments = await Comment.countDocuments({ isFlagged: true });
 
@@ -39,6 +156,8 @@ router.get('/stats', adminAuth, async (req, res) => {
         total: totalBlogs,
         published: publishedBlogs,
         drafts: draftBlogs,
+        pending: pendingBlogs,
+        rejected: rejectedBlogs,
         recent: recentBlogs
       },
       comments: {
@@ -539,7 +658,7 @@ router.put('/users/:id/role', adminAuth, async (req, res) => {
   try {
     const { role } = req.body;
     
-    if (!['user', 'admin'].includes(role)) {
+    if (!['visitor', 'user', 'admin'].includes(role)) {
       return res.status(400).json({ message: 'Invalid role' });
     }
 

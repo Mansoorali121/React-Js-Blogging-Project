@@ -3,6 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import '../styles/BlogEditor.css';
+import { useAuth } from '../context/AuthContext';
+import RoleGuard from './auth/RoleGuard';
+import { FiEdit3 } from 'react-icons/fi';
 
 const BlogEditor = () => {
   const navigate = useNavigate();
@@ -102,10 +105,14 @@ const BlogEditor = () => {
 
   const loadCategories = useCallback(async () => {
     try {
+      console.log('Loading categories...');
       const response = await fetch('/api/blogs/categories');
       if (response.ok) {
         const data = await response.json();
+        console.log('Categories loaded:', data.categories);
         setCategories(data.categories || []);
+      } else {
+        console.error('Failed to load categories:', response.status);
       }
     } catch (error) {
       console.error('Error loading categories:', error);
@@ -114,10 +121,14 @@ const BlogEditor = () => {
 
   const loadPopularTags = useCallback(async () => {
     try {
+      console.log('Loading popular tags...');
       const response = await fetch('/api/blogs/tags');
       if (response.ok) {
         const data = await response.json();
+        console.log('Popular tags loaded:', data.tags);
         setPopularTags(data.tags?.slice(0, 20) || []);
+      } else {
+        console.error('Failed to load popular tags:', response.status);
       }
     } catch (error) {
       console.error('Error loading tags:', error);
@@ -193,6 +204,7 @@ const BlogEditor = () => {
   }, []);
 
   const validateForm = useCallback(() => {
+    console.log('validateForm called');
     const newErrors = {};
 
     if (!blog.title.trim()) {
@@ -225,21 +237,32 @@ const BlogEditor = () => {
       newErrors.metaDescription = 'Meta description should be less than 160 characters';
     }
 
+    console.log('Validation errors:', newErrors);
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const isValid = Object.keys(newErrors).length === 0;
+    console.log('Form is valid:', isValid);
+    return isValid;
   }, [blog]);
 
   const handleSubmit = useCallback(async (status = 'draft', scheduled = false) => {
-    if (!validateForm()) return;
+    console.log('handleSubmit called with status:', status, 'scheduled:', scheduled);
+    console.log('Current blog data:', blog);
+    
+    if (!validateForm()) {
+      console.log('Form validation failed');
+      return;
+    }
 
+    console.log('Form validation passed, making API call...');
     try {
       setSubmitLoading(true);
       const endpoint = isEditing ? `/api/blogs/${slug}` : '/api/blogs';
       const method = isEditing ? 'PUT' : 'POST';
+      console.log('API endpoint:', endpoint, 'method:', method);
 
       const submitData = {
         ...blog,
-        status,
+        status: status === 'published' ? 'pending' : status, // Change published to pending for approval
         ...(scheduled && scheduledDate && { scheduledAt: scheduledDate })
       };
 
@@ -258,7 +281,7 @@ const BlogEditor = () => {
         if (scheduled) {
           alert('Blog scheduled successfully!');
         } else if (status === 'published') {
-          alert('Blog published successfully!');
+          alert('Blog submitted for approval! It will be published after admin review.');
         } else {
           alert('Blog saved as draft!');
         }
@@ -300,14 +323,19 @@ const BlogEditor = () => {
   }
 
   return (
-    <div className="blog-editor">
-      <div className="blog-editor-header">
-        <h1>{isEditing ? 'Edit Blog Post' : 'Create New Blog Post'}</h1>
-        <div className="blog-editor-stats">
-          <span>Words: {wordCount}</span>
-          <span>Reading time: {blog.readTime} min</span>
+    <RoleGuard 
+      requiredRole="user" 
+      action="create and edit blog posts"
+      icon={<FiEdit3 />}
+    >
+      <div className="blog-editor">
+        <div className="blog-editor-header">
+          <h1>{isEditing ? 'Edit Blog Post' : 'Create New Blog Post'}</h1>
+          <div className="blog-editor-stats">
+            <span>Words: {wordCount}</span>
+            <span>Reading time: {blog.readTime} min</span>
+          </div>
         </div>
-      </div>
 
       {errors.general && (
         <div className="error-message general-error">
@@ -408,7 +436,17 @@ const BlogEditor = () => {
                 className={errors.category ? 'error' : ''}
               >
                 <option value="">Select a category</option>
-                {categories.map(category => (
+                {/* Default categories */}
+                <option value="technology">Technology</option>
+                <option value="lifestyle">Lifestyle</option>
+                <option value="travel">Travel</option>
+                <option value="food">Food</option>
+                <option value="health">Health</option>
+                <option value="business">Business</option>
+                <option value="education">Education</option>
+                <option value="entertainment">Entertainment</option>
+                {/* Dynamic categories from database */}
+                {categories.filter(cat => !['technology', 'lifestyle', 'travel', 'food', 'health', 'business', 'education', 'entertainment'].includes(cat.toLowerCase())).map(category => (
                   <option key={category} value={category}>{category}</option>
                 ))}
                 <option value="other">Other</option>
@@ -554,7 +592,10 @@ const BlogEditor = () => {
           
           <button
             type="button"
-            onClick={() => handleSubmit('published')}
+            onClick={() => {
+              console.log('Publish button clicked');
+              handleSubmit('published');
+            }}
             className="btn btn-primary"
             disabled={submitLoading}
           >
@@ -563,6 +604,7 @@ const BlogEditor = () => {
         </div>
       </form>
     </div>
+    </RoleGuard>
   );
 };
 

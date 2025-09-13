@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import AdminOverview from '../components/admin/AdminOverview';
 import UserManagement from '../components/admin/UserManagement';
 import BlogManagement from '../components/admin/BlogManagement';
+import PendingPosts from '../components/admin/PendingPosts';
 import CommentModeration from '../components/admin/CommentModeration';
 import Analytics from '../components/admin/Analytics';
 import SystemHealth from '../components/admin/SystemHealth';
@@ -42,6 +43,7 @@ const AdminDashboard = () => {
 
   const sidebarItems = [
     { path: '/admin', label: 'Overview', exact: true },
+    { path: '/admin/pending', label: 'Pending Posts', badge: stats?.blogs?.pending > 0 ? stats.blogs.pending : null },
     { path: '/admin/users', label: 'User Management' },
     { path: '/admin/blogs', label: 'Blog Management' },
     { path: '/admin/comments', label: 'Comment Moderation' },
@@ -109,7 +111,23 @@ const AdminDashboard = () => {
             to={item.path}
             style={linkStyle(item.path, item.exact)}
           >
-            {item.label}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span>{item.label}</span>
+              {item.badge && (
+                <span style={{
+                  background: '#ff4444',
+                  color: 'white',
+                  borderRadius: '10px',
+                  padding: '0.2rem 0.5rem',
+                  fontSize: '0.7rem',
+                  fontWeight: 'bold',
+                  minWidth: '20px',
+                  textAlign: 'center'
+                }}>
+                  {item.badge}
+                </span>
+              )}
+            </div>
           </Link>
         ))}
 
@@ -135,6 +153,7 @@ const AdminDashboard = () => {
       <main style={contentStyle}>
         <Routes>
           <Route path="/" element={<AdminOverview stats={stats} />} />
+          <Route path="/pending" element={<PendingPosts />} />
           <Route path="/users" element={<UserManagement />} />
           <Route path="/blogs" element={<BlogManagement />} />
           <Route path="/comments" element={<CommentModeration />} />

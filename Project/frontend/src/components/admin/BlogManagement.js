@@ -66,6 +66,52 @@ const BlogManagement = () => {
     }
   };
 
+  const approveBlog = async (blogId) => {
+    try {
+      setActionLoading({ ...actionLoading, [`approve_${blogId}`]: true });
+      await api.put(`/api/admin/approve-post/${blogId}`);
+      
+      setBlogs(blogs.map(blog => 
+        blog._id === blogId 
+          ? { ...blog, status: 'published', publishedAt: new Date().toISOString() }
+          : blog
+      ));
+      
+      toast.success('Blog approved and published successfully');
+    } catch (error) {
+      toast.error('Failed to approve blog');
+      console.error('Approve blog error:', error);
+    } finally {
+      setActionLoading({ ...actionLoading, [`approve_${blogId}`]: false });
+    }
+  };
+
+  const rejectBlog = async (blogId) => {
+    const reason = window.prompt('Please provide a reason for rejection:');
+    if (!reason || reason.trim().length === 0) {
+      toast.error('Rejection reason is required');
+      return;
+    }
+
+    try {
+      setActionLoading({ ...actionLoading, [`reject_${blogId}`]: true });
+      await api.put(`/api/admin/reject-post/${blogId}`, { reason: reason.trim() });
+      
+      setBlogs(blogs.map(blog => 
+        blog._id === blogId 
+          ? { ...blog, status: 'rejected', rejectionReason: reason.trim() }
+          : blog
+      ));
+      
+      toast.success('Blog rejected successfully');
+    } catch (error) {
+      toast.error('Failed to reject blog');
+      console.error('Reject blog error:', error);
+    } finally {
+      setActionLoading({ ...actionLoading, [`reject_${blogId}`]: false });
+    }
+  };
+
   const cardStyle = {
     backgroundColor: theme.colors.surface,
     border: `1px solid ${theme.colors.border}`,
@@ -123,6 +169,8 @@ const BlogManagement = () => {
               <option value="">All Status</option>
               <option value="published">Published</option>
               <option value="draft">Draft</option>
+              <option value="pending">Pending</option>
+              <option value="rejected">Rejected</option>
             </select>
           </div>
           <button 
@@ -196,8 +244,16 @@ const BlogManagement = () => {
                       borderRadius: '12px',
                       fontSize: '0.8rem',
                       fontWeight: '500',
-                      backgroundColor: blog.status === 'published' ? `${theme.colors.success}20` : `${theme.colors.warning}20`,
-                      color: blog.status === 'published' ? theme.colors.success : theme.colors.warning
+                      backgroundColor: 
+                        blog.status === 'published' ? `${theme.colors.success}20` : 
+                        blog.status === 'pending' ? `#ffc10720` : 
+                        blog.status === 'rejected' ? `#dc354520` : 
+                        `${theme.colors.warning}20`,
+                      color: 
+                        blog.status === 'published' ? theme.colors.success : 
+                        blog.status === 'pending' ? '#ffc107' : 
+                        blog.status === 'rejected' ? '#dc3545' : 
+                        theme.colors.warning
                     }}
                   >
                     {blog.status}
@@ -217,14 +273,51 @@ const BlogManagement = () => {
                   {new Date(blog.createdAt).toLocaleDateString()}
                 </td>
                 <td style={tdStyle}>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <button
-                      onClick={() => window.open(`/blog/${blog.slug}`, '_blank')}
-                      className="btn btn-info"
-                      style={{ fontSize: '0.8rem', padding: '0.25rem 0.75rem' }}
-                    >
-                      View
-                    </button>
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    {blog.status === 'pending' && (
+                      <>
+                        <button
+                          onClick={() => approveBlog(blog._id)}
+                          disabled={actionLoading[`approve_${blog._id}`]}
+                          className="btn btn-success"
+                          style={{ fontSize: '0.8rem', padding: '0.25rem 0.75rem' }}
+                          title="Approve and Publish"
+                        >
+                          {actionLoading[`approve_${blog._id}`] ? 'Approving...' : '✓ Approve'}
+                        </button>
+                        <button
+                          onClick={() => rejectBlog(blog._id)}
+                          disabled={actionLoading[`reject_${blog._id}`]}
+                          className="btn btn-danger"
+                          style={{ fontSize: '0.8rem', padding: '0.25rem 0.75rem' }}
+                          title="Reject with Reason"
+                        >
+                          {actionLoading[`reject_${blog._id}`] ? 'Rejecting...' : '✗ Reject'}
+                        </button>
+                      </>
+                    )}
+                    
+                    {blog.status === 'published' && (
+                      <button
+                        onClick={() => window.open(`/blog/${blog.slug}`, '_blank')}
+                        className="btn btn-info"
+                        style={{ fontSize: '0.8rem', padding: '0.25rem 0.75rem' }}
+                      >
+                        View
+                      </button>
+                    )}
+                    
+                    {blog.status === 'rejected' && blog.rejectionReason && (
+                      <button
+                        onClick={() => alert(`Rejection Reason: ${blog.rejectionReason}`)}
+                        className="btn btn-warning"
+                        style={{ fontSize: '0.8rem', padding: '0.25rem 0.75rem' }}
+                        title="View Rejection Reason"
+                      >
+                        View Reason
+                      </button>
+                    )}
+                    
                     <button
                       onClick={() => deleteBlog(blog._id)}
                       disabled={actionLoading[`delete_${blog._id}`]}

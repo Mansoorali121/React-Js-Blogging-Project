@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
-import { FiMenu, FiX, FiSun, FiMoon, FiUser, FiPenTool, FiHome, FiLogOut, FiSearch, FiEdit3, FiUsers } from 'react-icons/fi';
+import { FiMenu, FiX, FiSun, FiMoon, FiUser, FiHome, FiLogOut, FiSearch, FiEdit3, FiUsers } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 
 const HeaderContainer = styled.header`
-  background-color: ${props => props.theme.colors.surface};
-  border-bottom: 1px solid ${props => props.theme.colors.border};
-  padding: 1rem 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+  border-bottom: 2px solid #e2e8f0;
+  padding: 1.2rem 0;
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(8px);
 `;
 
 const Nav = styled.nav`
@@ -24,10 +26,18 @@ const Nav = styled.nav`
 `;
 
 const Logo = styled(Link)`
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: ${props => props.theme.colors.primary};
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #1a365d;
   text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  
+  &:hover {
+    color: #2d3748;
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+  }
 `;
 
 const NavLinks = styled.div`
@@ -49,18 +59,27 @@ const NavLinks = styled.div`
 `;
 
 const NavLink = styled(Link)`
-  color: ${props => props.theme.colors.text};
+  color: #4a5568;
   text-decoration: none;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 25px;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
 
   &:hover {
-    background-color: ${props => props.theme.colors.primary};
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 `;
 
@@ -142,7 +161,7 @@ const MobileMenuButton = styled.button`
 `;
 
 const Header = () => {
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, user, logout, canWrite, isAdmin, getRoleDisplayName } = useAuth();
   const { isDarkMode, toggleTheme, theme } = useTheme();
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -158,7 +177,7 @@ const Header = () => {
     <HeaderContainer theme={theme}>
       <Nav>
         <Logo to="/" theme={theme}>
-          BlogPlatform
+          Daily Blog
         </Logo>
 
         <NavLinks isOpen={isMobileMenuOpen} theme={theme}>
@@ -181,14 +200,12 @@ const Header = () => {
                 <FiUser />
                 Profile
               </NavLink>
-              <NavLink to="/blog-editor" theme={theme}>
-                <FiEdit3 />
-                New Post
-              </NavLink>
-              <NavLink to="/create-blog" theme={theme}>
-                <FiPenTool />
-                Write
-              </NavLink>
+              {canWrite() && (
+                <NavLink to="/blog-editor" theme={theme}>
+                  <FiEdit3 />
+                  Write
+                </NavLink>
+              )}
             </>
           ) : (
             <>
@@ -223,7 +240,10 @@ const Header = () => {
                 theme={theme}
               >
                 <FiUser />
-                {user?.firstName}
+                {user?.firstName} 
+                <span style={{ fontSize: '0.8rem', opacity: '0.7', marginLeft: '0.5rem' }}>
+                  ({getRoleDisplayName(user?.role)})
+                </span>
               </UserMenuButton>
               <UserMenuDropdown isOpen={isUserMenuOpen} theme={theme}>
                 <DropdownItem 
@@ -234,15 +254,17 @@ const Header = () => {
                   <FiUser />
                   Profile
                 </DropdownItem>
-                <DropdownItem 
-                  to="/blog-editor" 
-                  onClick={() => setIsUserMenuOpen(false)}
-                  theme={theme}
-                >
-                  <FiEdit3 />
-                  New Post
-                </DropdownItem>
-                {user?.role === 'admin' && (
+                {canWrite() && (
+                  <DropdownItem 
+                    to="/blog-editor" 
+                    onClick={() => setIsUserMenuOpen(false)}
+                    theme={theme}
+                  >
+                    <FiEdit3 />
+                    New Post
+                  </DropdownItem>
+                )}
+                {isAdmin() && (
                   <DropdownItem 
                     to="/admin" 
                     onClick={() => setIsUserMenuOpen(false)}

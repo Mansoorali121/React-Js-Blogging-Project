@@ -2,12 +2,16 @@ import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useDebounce } from '../hooks/useDebounce';
 import BlogCard from './BlogCard';
+import WriterCard from './WriterCard';
 import '../styles/BlogDiscovery.css';
 
 const BlogDiscovery = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   
+  // State for tab selection
+  const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'blogs');
+
   // State for search and filters
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || '');
@@ -26,6 +30,7 @@ const BlogDiscovery = () => {
 
   // State for results and UI
   const [blogs, setBlogs] = useState([]);
+  const [writers, setWriters] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [page, setPage] = useState(1);
@@ -47,9 +52,25 @@ const BlogDiscovery = () => {
 
   // Load initial data
   useEffect(() => {
+    console.log('🚀 Initial load useEffect, activeTab:', activeTab);
     loadCategories();
     loadPopularTags();
+    if (activeTab === 'writers') {
+      console.log('🎯 Initial load calling searchWriters for writers tab');
+      searchWriters(true);
+    }
   }, []);
+
+  // Switch tabs
+  useEffect(() => {
+    console.log('🔄 Tab switch useEffect, activeTab:', activeTab);
+    if (activeTab === 'blogs') {
+      searchBlogs(true);
+    } else if (activeTab === 'writers') {
+      console.log('🎯 Tab switch calling searchWriters for writers tab');
+      searchWriters(true);
+    }
+  }, [activeTab]);
 
   // Update URL when filters change
   useEffect(() => {
@@ -68,15 +89,6 @@ const BlogDiscovery = () => {
   }, [
     searchQuery, selectedCategory, selectedTags, selectedAuthor, 
     sortBy, readTimeFilter, showFeaturedOnly, setSearchParams
-  ]);
-
-  // Search blogs when filters change
-  useEffect(() => {
-    setPage(1);
-    searchBlogs(true);
-  }, [
-    debouncedSearchQuery, selectedCategory, selectedTags, selectedAuthor,
-    sortBy, readTimeFilter, showFeaturedOnly
   ]);
 
   // Load search suggestions
@@ -175,6 +187,52 @@ const BlogDiscovery = () => {
     sortBy, readTimeFilter, showFeaturedOnly, page
   ]);
 
+  const searchWriters = useCallback(async (reset = false) => {
+    console.log('🔍 searchWriters called with reset:', reset, 'debouncedSearchQuery:', debouncedSearchQuery);
+    try {
+      setLoading(true);
+      setError('');
+
+      const params = new URLSearchParams();
+      if (debouncedSearchQuery) params.set('search', debouncedSearchQuery);
+      
+      const currentPage = reset ? 1 : page;
+      params.set('page', currentPage);
+      params.set('limit', '12');
+
+      const url = `/api/users/writers?${params.toString()}`;
+      console.log('📡 Fetching writers from:', url);
+
+      const response = await fetch(url);
+      
+      if (response.ok) {
+        const data = await response.json();
+        console.log('✅ Writers data received:', data.writers?.length, 'writers'); // Debug log
+        
+        if (reset) {
+          setWriters(data.writers || []);
+          setPage(1);
+        } else {
+          setWriters(prev => [...prev, ...(data.writers || [])]);
+        }
+        
+        setTotalResults(data.pagination.total);
+        setHasMore(data.pagination.hasNext);
+        
+        if (!reset) {
+          setPage(currentPage + 1);
+        }
+      } else {
+        throw new Error('Failed to fetch writers');
+      }
+    } catch (error) {
+      console.error('Error searching writers:', error);
+      setError('Failed to load writers. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }, [debouncedSearchQuery, page]);
+
   const handleTagToggle = useCallback((tag) => {
     setSelectedTags(prev => 
       prev.includes(tag) 
@@ -216,9 +274,34 @@ const BlogDiscovery = () => {
 
   const loadMore = useCallback(() => {
     if (!loading && hasMore) {
-      searchBlogs(false);
+      if (activeTab === 'blogs') {
+        searchBlogs(false);
+      } else if (activeTab === 'writers') {
+        searchWriters(false);
+      }
     }
-  }, [loading, hasMore, searchBlogs]);
+  }, [loading, hasMore, activeTab, searchBlogs, searchWriters]);
+
+  // Search when filters change (including initial load)
+  useEffect(() => {
+    console.log('🔍 Filters change useEffect triggered', {
+      activeTab,
+      debouncedSearchQuery,
+      selectedCategory,
+      selectedTags
+    });
+    setPage(1);
+    if (activeTab === 'blogs') {
+      searchBlogs(true);
+    } else if (activeTab === 'writers') {
+      console.log('🎯 Filters change calling searchWriters for writers tab');
+      // Always load writers when on writers tab (with or without search)
+      searchWriters(true);
+    }
+  }, [
+    activeTab, debouncedSearchQuery, selectedCategory, selectedTags, selectedAuthor,
+    sortBy, readTimeFilter, showFeaturedOnly, searchBlogs, searchWriters
+  ]);
 
   // Count active filters
   const activeFiltersCount = useMemo(() => {
@@ -236,8 +319,26 @@ const BlogDiscovery = () => {
   return (
     <div className="blog-discovery">
       <div className="discovery-header">
-        <h1>Discover Blogs</h1>
-        <p>Find articles that match your interests</p>
+        <h1>Discover</h1>
+        <p>Find articles and writers that match your interests</p>
+        
+        {/* Tab Navigation */}
+        <div className="tab-navigation">
+          <button
+            className={`tab-button ${activeTab === 'blogs' ? 'active' : ''}`}
+            onClick={() => setActiveTab('blogs')}
+          >
+            <i className="fas fa-newspaper"></i>
+            Articles
+          </button>
+          <button
+            className={`tab-button ${activeTab === 'writers' ? 'active' : ''}`}
+            onClick={() => setActiveTab('writers')}
+          >
+            <i className="fas fa-users"></i>
+            Writers
+          </button>
+        </div>
       </div>
 
       {/* Search and Filters */}
@@ -476,8 +577,8 @@ const BlogDiscovery = () => {
           </div>
         )}
 
-        {/* Blog Grid */}
-        {blogs.length > 0 && (
+        {/* Content Grid */}
+        {activeTab === 'blogs' && blogs.length > 0 && (
           <div className="blog-grid">
             {blogs.map(blog => (
               <BlogCard key={blog._id} blog={blog} />
@@ -485,25 +586,33 @@ const BlogDiscovery = () => {
           </div>
         )}
 
+        {activeTab === 'writers' && writers.length > 0 && (
+          <div className="writers-grid">
+            {writers.map(writer => (
+              <WriterCard key={writer._id} writer={writer} />
+            ))}
+          </div>
+        )}
+
         {/* Load More */}
-        {hasMore && blogs.length > 0 && (
+        {hasMore && ((activeTab === 'blogs' && blogs.length > 0) || (activeTab === 'writers' && writers.length > 0)) && (
           <div className="load-more-section">
             <button
               onClick={loadMore}
               disabled={loading}
               className="load-more-button"
             >
-              {loading ? 'Loading...' : 'Load More Articles'}
+              {loading ? 'Loading...' : `Load More ${activeTab === 'blogs' ? 'Articles' : 'Writers'}`}
             </button>
           </div>
         )}
 
         {/* No Results */}
-        {!loading && blogs.length === 0 && !error && (
+        {!loading && ((activeTab === 'blogs' && blogs.length === 0) || (activeTab === 'writers' && writers.length === 0)) && !error && (
           <div className="no-results">
             <i className="fas fa-search"></i>
-            <h3>No articles found</h3>
-            <p>Try adjusting your search criteria or browse our categories.</p>
+            <h3>No {activeTab === 'blogs' ? 'articles' : 'writers'} found</h3>
+            <p>Try adjusting your search criteria{activeTab === 'blogs' ? ' or browse our categories' : ''}.</p>
             <button onClick={clearAllFilters} className="btn btn-primary">
               Clear Filters
             </button>

@@ -281,6 +281,39 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Permission helpers
+  const canWrite = () => {
+    return state.user && ['user', 'admin'].includes(state.user.role);
+  };
+
+  const canEdit = (resourceAuthorId = null) => {
+    if (!state.user) return false;
+    if (state.user.role === 'admin') return true;
+    if (resourceAuthorId && state.user._id === resourceAuthorId) return true;
+    return false;
+  };
+
+  const isAdmin = () => {
+    return state.user && state.user.role === 'admin';
+  };
+
+  const isVisitor = () => {
+    return state.user && state.user.role === 'visitor';
+  };
+
+  const isWriter = () => {
+    return state.user && ['user', 'admin'].includes(state.user.role);
+  };
+
+  const getRoleDisplayName = (role) => {
+    const roleNames = {
+      'visitor': 'Visitor',
+      'user': 'Writer',
+      'admin': 'Administrator'
+    };
+    return roleNames[role] || 'Unknown';
+  };
+
   const value = {
     ...state,
     register,
@@ -291,6 +324,13 @@ export const AuthProvider = ({ children }) => {
     forgotPassword,
     resetPassword,
     loadUser,
+    // Permission helpers
+    canWrite,
+    canEdit,
+    isAdmin,
+    isVisitor,
+    isWriter,
+    getRoleDisplayName,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

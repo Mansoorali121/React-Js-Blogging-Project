@@ -2,7 +2,7 @@ const express = require('express');
 const Blog = require('../models/Blog');
 const Comment = require('../models/Comment');
 const User = require('../models/User');
-const { auth, optionalAuth } = require('../middleware/auth');
+const { auth, optionalAuth, writerAuth } = require('../middleware/auth');
 const { validateBlog } = require('../middleware/validation');
 
 const router = express.Router();
@@ -438,8 +438,8 @@ router.get('/:slug', optionalAuth, async (req, res) => {
 
 // @route   POST /api/blogs
 // @desc    Create a new blog
-// @access  Private
-router.post('/', auth, validateBlog, async (req, res) => {
+// @access  Private (Writer or Admin)
+router.post('/', writerAuth, validateBlog, async (req, res) => {
   try {
     const blogData = {
       ...req.body,
@@ -480,8 +480,8 @@ router.post('/', auth, validateBlog, async (req, res) => {
 
 // @route   PUT /api/blogs/:id
 // @desc    Update a blog
-// @access  Private (Author only)
-router.put('/:id', auth, validateBlog, async (req, res) => {
+// @access  Private (Author only - Writer or Admin)
+router.put('/:id', writerAuth, validateBlog, async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
 
@@ -530,8 +530,8 @@ router.put('/:id', auth, validateBlog, async (req, res) => {
 
 // @route   DELETE /api/blogs/:id
 // @desc    Delete a blog
-// @access  Private (Author only)
-router.delete('/:id', auth, async (req, res) => {
+// @access  Private (Author only - Writer or Admin)
+router.delete('/:id', writerAuth, async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
 

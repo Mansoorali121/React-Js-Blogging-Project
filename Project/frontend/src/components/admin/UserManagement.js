@@ -193,10 +193,11 @@ const UserManagement = () => {
                     style={{ 
                       padding: '0.25rem 0.5rem', 
                       fontSize: '0.9rem',
-                      minWidth: '100px'
+                      minWidth: '120px'
                     }}
                   >
-                    <option value="user">User</option>
+                    <option value="visitor">Visitor</option>
+                    <option value="user">User/Writer</option>
                     <option value="admin">Admin</option>
                   </select>
                 </td>

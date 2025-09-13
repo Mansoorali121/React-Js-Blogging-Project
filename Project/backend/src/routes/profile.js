@@ -25,15 +25,31 @@ router.get('/:userId', async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    // Get user's blog count
-    const blogCount = await Blog.countDocuments({ author: userId });
+    // Get pagination parameters
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
 
-    // Get recent blogs
-    const recentBlogs = await Blog.find({ author: userId })
-      .sort({ createdAt: -1 })
-      .limit(5)
-      .select('title slug createdAt tags readingTime')
+    // Get user's published blog count
+    const blogCount = await Blog.countDocuments({ 
+      author: userId, 
+      status: 'published',
+      isVisible: true 
+    });
+
+    // Get user's published blogs with pagination
+    const userBlogs = await Blog.find({ 
+      author: userId, 
+      status: 'published',
+      isVisible: true 
+    })
+      .sort({ publishedAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .select('title slug excerpt publishedAt tags readTime category featuredImage views likes')
       .populate('author', 'username firstName lastName avatar');
+
+    const totalPages = Math.ceil(blogCount / limit);
 
     const profileData = {
       ...user.toJSON(),
@@ -42,7 +58,15 @@ router.get('/:userId', async (req, res) => {
         followersCount: user.followers.length,
         followingCount: user.followedUsers.length
       },
-      recentBlogs
+      blogs: userBlogs,
+      recentBlogs: userBlogs.slice(0, 5), // Keep for backward compatibility
+      pagination: {
+        current: page,
+        total: blogCount,
+        totalPages,
+        hasNext: page < totalPages,
+        hasPrev: page > 1
+      }
     };
 
     res.json(profileData);

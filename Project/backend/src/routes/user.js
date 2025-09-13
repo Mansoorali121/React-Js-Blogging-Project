@@ -6,6 +6,103 @@ const { validateProfileUpdate } = require('../middleware/validation');
 
 const router = express.Router();
 
+// @route   GET /api/users/writers
+// @desc    Get all writers with stats
+// @access  Public
+router.get('/writers', async (req, res) => {
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 12;
+    const skip = (page - 1) * limit;
+    const search = req.query.search || '';
+
+    // Build query - include all active users (including admins)
+    let query = { 
+      isActive: true
+      // Removed role filter to include admin users as writers too
+    };
+
+    // Search by name or username
+    if (search) {
+      query.$or = [
+        { firstName: { $regex: search, $options: 'i' } },
+        { lastName: { $regex: search, $options: 'i' } },
+        { username: { $regex: search, $options: 'i' } },
+        { bio: { $regex: search, $options: 'i' } }
+      ];
+    }
+
+    // Get writers with blog counts
+    const writers = await User.aggregate([
+      { $match: query },
+      {
+        $lookup: {
+          from: 'blogs',
+          let: { userId: '$_id' },
+          pipeline: [
+            { 
+              $match: { 
+                $expr: { $eq: ['$author', '$$userId'] },
+                status: 'published',
+                isVisible: true
+              }
+            },
+            { $count: 'count' }
+          ],
+          as: 'blogStats'
+        }
+      },
+      {
+        $addFields: {
+          blogsCount: { $ifNull: [{ $arrayElemAt: ['$blogStats.count', 0] }, 0] },
+          followersCount: { $size: { $ifNull: ['$followers', []] } },
+          followingCount: { $size: { $ifNull: ['$followedUsers', []] } }
+        }
+      },
+      {
+        $project: {
+          password: 0,
+          email: 0,
+          resetPasswordToken: 0,
+          resetPasswordExpires: 0,
+          emailVerificationToken: 0,
+          blogStats: 0
+        }
+      },
+      { 
+        $addFields: {
+          stats: {
+            blogsCount: '$blogsCount',
+            followersCount: '$followersCount',
+            followingCount: '$followingCount'
+          }
+        }
+      },
+      { $sort: { blogsCount: -1, followersCount: -1 } },
+      { $skip: skip },
+      { $limit: limit }
+    ]);
+
+    // Get total count for pagination
+    const totalWriters = await User.countDocuments(query);
+    const totalPages = Math.ceil(totalWriters / limit);
+
+    res.json({
+      writers,
+      pagination: {
+        current: page,
+        total: totalWriters,
+        totalPages,
+        hasNext: page < totalPages,
+        hasPrev: page > 1
+      }
+    });
+  } catch (error) {
+    console.error('Get writers error:', error);
+    res.status(500).json({ message: 'Server error while fetching writers' });
+  }
+});
+
 // @route   GET /api/users/profile/:username
 // @desc    Get user profile by username
 // @access  Public
@@ -34,6 +131,66 @@ router.get('/profile/:username', async (req, res) => {
   } catch (error) {
     console.error('Get user profile error:', error);
     res.status(500).json({ message: 'Server error while fetching profile' });
+  }
+});
+
+// @route   GET /api/users/my-posts
+// @desc    Get current user's posts (including pending)
+// @access  Private
+router.get('/my-posts', auth, async (req, res) => {
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+    const status = req.query.status || 'all'; // all, draft, pending, published, rejected
+
+    let query = { author: req.user.id };
+    
+    if (status !== 'all') {
+      query.status = status;
+    }
+
+    const posts = await Blog.find(query)
+      .select('title slug excerpt status createdAt publishedAt approvedAt rejectionReason category tags readTime views likes')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    const totalPosts = await Blog.countDocuments(query);
+    const totalPages = Math.ceil(totalPosts / limit);
+
+    // Get counts by status
+    const statusCounts = await Blog.aggregate([
+      { $match: { author: req.user.id } },
+      { $group: { _id: '$status', count: { $sum: 1 } } }
+    ]);
+
+    const counts = {
+      all: totalPosts,
+      draft: 0,
+      pending: 0,
+      published: 0,
+      rejected: 0
+    };
+
+    statusCounts.forEach(item => {
+      counts[item._id] = item.count;
+    });
+
+    res.json({
+      posts,
+      counts,
+      pagination: {
+        current: page,
+        total: totalPosts,
+        totalPages,
+        hasNext: page < totalPages,
+        hasPrev: page > 1
+      }
+    });
+  } catch (error) {
+    console.error('Get user posts error:', error);
+    res.status(500).json({ message: 'Server error while fetching posts' });
   }
 });
 
