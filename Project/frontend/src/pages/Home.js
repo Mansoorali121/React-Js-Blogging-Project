@@ -325,6 +325,15 @@ const Home = () => {
     () => axios.get('/api/blogs/trending').then(res => res.data)
   );
 
+  const { data: statsData, isLoading: statsLoading } = useQuery(
+    'platformStats',
+    () => axios.get('/api/stats').then(res => res.data.stats),
+    { 
+      refetchInterval: 300000, // Refetch every 5 minutes
+      staleTime: 240000 // Consider data stale after 4 minutes
+    }
+  );
+
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
@@ -543,39 +552,72 @@ const Home = () => {
             gap: '2rem',
             marginBottom: '2rem'
           }}>
-            {[
-              { number: '10K+', label: 'Monthly Readers' },
-              { number: '500+', label: 'Published Articles' },
-              { number: '100+', label: 'Active Writers' },
-              { number: '50+', label: 'Categories' }
-            ].map((stat, index) => (
-              <div key={index} style={{
-                padding: '1.5rem',
-                background: 'rgba(255, 255, 255, 0.1)',
-                backdropFilter: 'blur(10px)',
-                borderRadius: '12px',
-                border: '1px solid rgba(255, 255, 255, 0.2)'
-              }}>
-                <div style={{
-                  fontSize: '2.5rem',
-                  fontWeight: '900',
-                  marginBottom: '0.5rem',
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text'
+            {statsLoading ? (
+              // Loading skeleton
+              [...Array(4)].map((_, index) => (
+                <div key={index} style={{
+                  padding: '1.5rem',
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  backdropFilter: 'blur(10px)',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  animation: 'pulse 1.5s ease-in-out infinite'
                 }}>
-                  {stat.number}
+                  <div style={{ fontSize: '2.5rem', opacity: 0.5 }}>•••</div>
+                  <div style={{ fontSize: '1rem', opacity: 0.5 }}>Loading...</div>
                 </div>
-                <div style={{
-                  fontSize: '1rem',
-                  opacity: 0.9,
-                  fontWeight: '600'
+              ))
+            ) : (
+              [
+                { 
+                  number: statsData?.monthlyReaders >= 1000 
+                    ? `${(statsData.monthlyReaders / 1000).toFixed(1)}K+` 
+                    : `${statsData?.monthlyReaders || 0}+`,
+                  label: 'Monthly Readers' 
+                },
+                { 
+                  number: statsData?.publishedBlogs >= 1000 
+                    ? `${(statsData.publishedBlogs / 1000).toFixed(1)}K+` 
+                    : `${statsData?.publishedBlogs || 0}+`,
+                  label: 'Published Articles' 
+                },
+                { 
+                  number: `${statsData?.activeWriters || 0}+`,
+                  label: 'Active Writers' 
+                },
+                { 
+                  number: `${statsData?.totalCategories || 0}+`,
+                  label: 'Categories' 
+                }
+              ].map((stat, index) => (
+                <div key={index} style={{
+                  padding: '1.5rem',
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  backdropFilter: 'blur(10px)',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(255, 255, 255, 0.2)'
                 }}>
-                  {stat.label}
+                  <div style={{
+                    fontSize: '2.5rem',
+                    fontWeight: '900',
+                    marginBottom: '0.5rem',
+                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text'
+                  }}>
+                    {stat.number}
+                  </div>
+                  <div style={{
+                    fontSize: '1rem',
+                    opacity: 0.9,
+                    fontWeight: '600'
+                  }}>
+                    {stat.label}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       </Section>

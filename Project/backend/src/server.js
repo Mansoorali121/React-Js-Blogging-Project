@@ -15,6 +15,8 @@ const uploadRoutes = require('./routes/upload');
 const followRoutes = require('./routes/follow');
 const profileRoutes = require('./routes/profile');
 const contactRoutes = require('./routes/contact');
+const statsRoutes = require('./routes/stats');
+const plagiarismRoutes = require('./routes/plagiarism');
 
 const app = express();
 
@@ -69,6 +71,8 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/follow', followRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/stats', statsRoutes);
+app.use('/api/plagiarism', plagiarismRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

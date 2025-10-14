@@ -5,6 +5,7 @@ import 'react-quill/dist/quill.snow.css';
 import '../styles/BlogEditor.css';
 import { useAuth } from '../context/AuthContext';
 import RoleGuard from './auth/RoleGuard';
+import PlagiarismChecker from './PlagiarismChecker';
 import { FiEdit3 } from 'react-icons/fi';
 
 const BlogEditor = () => {
@@ -35,6 +36,9 @@ const BlogEditor = () => {
   const [wordCount, setWordCount] = useState(0);
   const [categories, setCategories] = useState([]);
   const [popularTags, setPopularTags] = useState([]);
+  const [plagiarismResult, setPlagiarismResult] = useState(null);
+  const [isCheckingPlagiarism, setIsCheckingPlagiarism] = useState(false);
+  const [autoCheckEnabled, setAutoCheckEnabled] = useState(true);
 
   // Quill modules for rich text editing
   const modules = {
@@ -118,6 +122,42 @@ const BlogEditor = () => {
       console.error('Error loading categories:', error);
     }
   }, []);
+
+  const checkPlagiarism = useCallback(async () => {
+    if (!blog.content || blog.content.length < 100 || !blog.title) {
+      return;
+    }
+
+    try {
+      setIsCheckingPlagiarism(true);
+      setPlagiarismResult(null);
+      
+      const response = await fetch('/api/plagiarism/check', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
+        },
+        body: JSON.stringify({
+          content: blog.content,
+          title: blog.title,
+          blogId: isEditing ? blog._id : null
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setPlagiarismResult(data.plagiarismCheck);
+      } else {
+        const error = await response.json();
+        console.error('Plagiarism check failed:', error);
+      }
+    } catch (error) {
+      console.error('Error checking plagiarism:', error);
+    } finally {
+      setIsCheckingPlagiarism(false);
+    }
+  }, [blog.content, blog.title, blog._id, isEditing]);
 
   const loadPopularTags = useCallback(async () => {
     try {
@@ -253,6 +293,26 @@ const BlogEditor = () => {
       return;
     }
 
+    // Check for plagiarism before submitting for publication
+    if (status === 'published' || status === 'pending') {
+      if (plagiarismResult && plagiarismResult.isPlagiarized) {
+        alert('Cannot submit: High plagiarism detected (>60%). Please rewrite your content with original ideas.');
+        return;
+      }
+
+      if (!plagiarismResult && blog.content.length >= 100) {
+        const shouldCheck = window.confirm(
+          'Plagiarism check has not been performed. Do you want to check for plagiarism before submitting?'
+        );
+        
+        if (shouldCheck) {
+          await checkPlagiarism();
+          alert('Please review the plagiarism report and click submit again if the score is acceptable.');
+          return;
+        }
+      }
+    }
+
     console.log('Form validation passed, making API call...');
     try {
       setSubmitLoading(true);
@@ -277,6 +337,12 @@ const BlogEditor = () => {
 
       if (response.ok) {
         const data = await response.json();
+        
+        // Show plagiarism info if available
+        if (data.plagiarismCheck) {
+          const score = data.plagiarismCheck.score || data.plagiarismCheck.overallScore || 0;
+          console.log('Plagiarism check result:', score);
+        }
         
         if (scheduled) {
           alert('Blog scheduled successfully!');
@@ -342,6 +408,13 @@ const BlogEditor = () => {
           {errors.general}
         </div>
       )}
+
+      {/* Plagiarism Checker */}
+      <PlagiarismChecker 
+        result={plagiarismResult}
+        isChecking={isCheckingPlagiarism}
+        onCheck={checkPlagiarism}
+      />
 
       <form className="blog-editor-form" onSubmit={(e) => e.preventDefault()}>
         {/* Basic Information */}
@@ -569,6 +642,19 @@ const BlogEditor = () => {
           >
             Cancel
           </button>
+
+          <button
+            type="button"
+            onClick={checkPlagiarism}
+            className="btn btn-info"
+            disabled={isCheckingPlagiarism || submitLoading || !blog.content || blog.content.length < 100}
+            style={{ 
+              background: plagiarismResult && !plagiarismResult.isPlagiarized ? '#28a745' : '#17a2b8',
+              color: 'white'
+            }}
+          >
+            {isCheckingPlagiarism ? 'Checking...' : plagiarismResult ? '✓ Re-check Plagiarism' : 'Check Plagiarism'}
+          </button>
           
           <button
             type="button"
@@ -597,7 +683,7 @@ const BlogEditor = () => {
               handleSubmit('published');
             }}
             className="btn btn-primary"
-            disabled={submitLoading}
+            disabled={submitLoading || (plagiarismResult && plagiarismResult.isPlagiarized)}
           >
             {submitLoading ? 'Publishing...' : isEditing ? 'Update & Publish' : 'Publish'}
           </button>

@@ -46,6 +46,7 @@ router.get('/pending-posts', adminAuth, async (req, res) => {
 // @access  Private (Admin only)
 router.put('/approve-post/:id', adminAuth, async (req, res) => {
   try {
+    const plagiarismService = require('../services/plagiarismService');
     const post = await Blog.findById(req.params.id);
     
     if (!post) {
@@ -56,6 +57,59 @@ router.put('/approve-post/:id', adminAuth, async (req, res) => {
       return res.status(400).json({ message: 'Post is not pending approval' });
     }
 
+    // Check plagiarism before approval
+    console.log('Checking plagiarism before approval...');
+    
+    // Re-check plagiarism or use existing check
+    let plagiarismCheck = post.plagiarismCheck;
+    
+    if (!plagiarismCheck || plagiarismCheck.status === 'not_checked') {
+      const plagiarismResult = await plagiarismService.checkPlagiarism(
+        post.content,
+        post.title,
+        post._id
+      );
+
+      plagiarismCheck = {
+        score: plagiarismResult.overallScore,
+        isPlagiarized: plagiarismResult.isPlagiarized,
+        checkedAt: new Date(),
+        matches: plagiarismResult.matches.map(m => ({
+          blogId: m.blogId,
+          blogTitle: m.blogTitle,
+          similarity: m.similarity
+        })),
+        status: plagiarismResult.isPlagiarized ? 'failed' : 'passed'
+      };
+
+      post.plagiarismCheck = plagiarismCheck;
+    }
+
+    // Block approval if plagiarism detected
+    if (plagiarismCheck.isPlagiarized || plagiarismCheck.score > 60) {
+      post.status = 'rejected';
+      post.rejectionReason = `Rejected due to high plagiarism (${plagiarismCheck.score.toFixed(2)}%). Please rewrite the content with original ideas.`;
+      post.approvedBy = req.user.id;
+      post.approvedAt = new Date();
+      await post.save();
+
+      return res.status(400).json({
+        message: 'Cannot approve: High plagiarism detected',
+        plagiarismCheck: {
+          score: plagiarismCheck.score,
+          isPlagiarized: true,
+          blocked: true,
+          matches: plagiarismCheck.matches
+        },
+        post: {
+          _id: post._id,
+          title: post.title,
+          status: 'rejected',
+          rejectionReason: post.rejectionReason
+        }
+      });
+    }
+
     post.status = 'published';
     post.publishedAt = new Date();
     post.approvedBy = req.user.id;
@@ -64,7 +118,11 @@ router.put('/approve-post/:id', adminAuth, async (req, res) => {
     await post.save();
 
     res.json({ 
-      message: 'Post approved and published successfully',
+      message: `Post approved and published successfully. Plagiarism score: ${plagiarismCheck.score.toFixed(2)}%`,
+      plagiarismCheck: {
+        score: plagiarismCheck.score,
+        isPlagiarized: false
+      },
       post: {
         _id: post._id,
         title: post.title,

@@ -441,10 +441,47 @@ router.get('/:slug', optionalAuth, async (req, res) => {
 // @access  Private (Writer or Admin)
 router.post('/', writerAuth, validateBlog, async (req, res) => {
   try {
+    const plagiarismService = require('../services/plagiarismService');
+    
     const blogData = {
       ...req.body,
       author: req.user.id
     };
+
+    // Perform plagiarism check for pending/published blogs
+    if (blogData.status === 'pending' || blogData.status === 'published') {
+      console.log('Performing plagiarism check before submission...');
+      
+      const plagiarismResult = await plagiarismService.checkPlagiarism(
+        blogData.content,
+        blogData.title,
+        null
+      );
+
+      // Store plagiarism check results
+      blogData.plagiarismCheck = {
+        score: plagiarismResult.overallScore,
+        isPlagiarized: plagiarismResult.isPlagiarized,
+        checkedAt: new Date(),
+        matches: plagiarismResult.matches.map(m => ({
+          blogId: m.blogId,
+          blogTitle: m.blogTitle,
+          similarity: m.similarity
+        })),
+        status: plagiarismResult.isPlagiarized ? 'failed' : 'passed'
+      };
+
+      // Block submission if plagiarism is detected
+      if (plagiarismResult.isPlagiarized) {
+        return res.status(400).json({
+          message: 'Cannot submit blog: High plagiarism detected',
+          plagiarismCheck: {
+            ...plagiarismResult,
+            blocked: true
+          }
+        });
+      }
+    }
 
     // Generate unique slug
     const baseSlug = req.body.title
@@ -469,8 +506,11 @@ router.post('/', writerAuth, validateBlog, async (req, res) => {
     await blog.populate('author', 'username firstName lastName avatar');
 
     res.status(201).json({
-      message: 'Blog created successfully',
-      blog
+      message: blogData.plagiarismCheck 
+        ? `Blog created successfully. Plagiarism score: ${blogData.plagiarismCheck.score.toFixed(2)}%`
+        : 'Blog created successfully',
+      blog,
+      plagiarismCheck: blogData.plagiarismCheck || null
     });
   } catch (error) {
     console.error('Create blog error:', error);
@@ -483,6 +523,8 @@ router.post('/', writerAuth, validateBlog, async (req, res) => {
 // @access  Private (Author only - Writer or Admin)
 router.put('/:id', writerAuth, validateBlog, async (req, res) => {
   try {
+    const plagiarismService = require('../services/plagiarismService');
+    
     const blog = await Blog.findById(req.params.id);
 
     if (!blog) {
@@ -492,6 +534,44 @@ router.put('/:id', writerAuth, validateBlog, async (req, res) => {
     // Check if user is the author
     if (blog.author.toString() !== req.user.id) {
       return res.status(403).json({ message: 'Access denied' });
+    }
+
+    // Perform plagiarism check if content/title changed and status is pending/published
+    const contentChanged = req.body.content && req.body.content !== blog.content;
+    const titleChanged = req.body.title && req.body.title !== blog.title;
+    const statusChangesToPending = req.body.status === 'pending' || req.body.status === 'published';
+
+    if ((contentChanged || titleChanged) && (statusChangesToPending || blog.status === 'pending')) {
+      console.log('Performing plagiarism check for updated blog...');
+      
+      const plagiarismResult = await plagiarismService.checkPlagiarism(
+        req.body.content || blog.content,
+        req.body.title || blog.title,
+        blog._id
+      );
+
+      req.body.plagiarismCheck = {
+        score: plagiarismResult.overallScore,
+        isPlagiarized: plagiarismResult.isPlagiarized,
+        checkedAt: new Date(),
+        matches: plagiarismResult.matches.map(m => ({
+          blogId: m.blogId,
+          blogTitle: m.blogTitle,
+          similarity: m.similarity
+        })),
+        status: plagiarismResult.isPlagiarized ? 'failed' : 'passed'
+      };
+
+      // Block update if plagiarism is detected
+      if (plagiarismResult.isPlagiarized) {
+        return res.status(400).json({
+          message: 'Cannot update blog: High plagiarism detected',
+          plagiarismCheck: {
+            ...plagiarismResult,
+            blocked: true
+          }
+        });
+      }
     }
 
     // Update slug if title changed
@@ -519,8 +599,11 @@ router.put('/:id', writerAuth, validateBlog, async (req, res) => {
     await blog.populate('author', 'username firstName lastName avatar');
 
     res.json({
-      message: 'Blog updated successfully',
-      blog
+      message: req.body.plagiarismCheck 
+        ? `Blog updated successfully. Plagiarism score: ${req.body.plagiarismCheck.score.toFixed(2)}%`
+        : 'Blog updated successfully',
+      blog,
+      plagiarismCheck: req.body.plagiarismCheck || null
     });
   } catch (error) {
     console.error('Update blog error:', error);

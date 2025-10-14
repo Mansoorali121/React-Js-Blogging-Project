@@ -98,6 +98,31 @@ const blogSchema = new mongoose.Schema({
   rejectionReason: {
     type: String,
     maxlength: 500
+  },
+  plagiarismCheck: {
+    score: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 100
+    },
+    isPlagiarized: {
+      type: Boolean,
+      default: false
+    },
+    checkedAt: {
+      type: Date
+    },
+    matches: [{
+      blogId: mongoose.Schema.Types.ObjectId,
+      blogTitle: String,
+      similarity: Number
+    }],
+    status: {
+      type: String,
+      enum: ['not_checked', 'checking', 'passed', 'failed'],
+      default: 'not_checked'
+    }
   }
 }, {
   timestamps: true
