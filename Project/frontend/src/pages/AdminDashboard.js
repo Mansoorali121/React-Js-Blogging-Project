@@ -13,6 +13,7 @@ import PendingPosts from '../components/admin/PendingPosts';
 import CommentModeration from '../components/admin/CommentModeration';
 import Analytics from '../components/admin/Analytics';
 import SystemHealth from '../components/admin/SystemHealth';
+import PlagiarismReports from '../components/admin/PlagiarismReports';
 
 const AdminDashboard = () => {
   const { user } = useAuth();
@@ -46,6 +47,7 @@ const AdminDashboard = () => {
     { path: '/admin/pending', label: 'Pending Posts', badge: stats?.blogs?.pending > 0 ? stats.blogs.pending : null },
     { path: '/admin/users', label: 'User Management' },
     { path: '/admin/blogs', label: 'Blog Management' },
+    { path: '/admin/plagiarism', label: 'Plagiarism Reports' },
     { path: '/admin/comments', label: 'Comment Moderation' },
     { path: '/admin/analytics', label: 'Analytics' },
     { path: '/admin/system', label: 'System Health' }
@@ -156,6 +158,7 @@ const AdminDashboard = () => {
           <Route path="/pending" element={<PendingPosts />} />
           <Route path="/users" element={<UserManagement />} />
           <Route path="/blogs" element={<BlogManagement />} />
+          <Route path="/plagiarism" element={<PlagiarismReports />} />
           <Route path="/comments" element={<CommentModeration />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/system" element={<SystemHealth />} />

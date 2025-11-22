@@ -151,9 +151,11 @@ const BlogEditor = () => {
       } else {
         const error = await response.json();
         console.error('Plagiarism check failed:', error);
+        alert('Plagiarism check failed. Please try again or contact support if the issue persists.');
       }
     } catch (error) {
       console.error('Error checking plagiarism:', error);
+      alert('Network error during plagiarism check. Please check your connection and try again.');
     } finally {
       setIsCheckingPlagiarism(false);
     }
@@ -295,21 +297,22 @@ const BlogEditor = () => {
 
     // Check for plagiarism before submitting for publication
     if (status === 'published' || status === 'pending') {
+      // Block if high plagiarism detected
       if (plagiarismResult && plagiarismResult.isPlagiarized) {
         alert('Cannot submit: High plagiarism detected (>60%). Please rewrite your content with original ideas.');
         return;
       }
 
+      // If currently checking plagiarism, wait for it to complete
+      if (isCheckingPlagiarism) {
+        alert('Plagiarism check is in progress. Please wait for it to complete before publishing.');
+        return;
+      }
+
+      // If no plagiarism check performed yet, offer to check now
       if (!plagiarismResult && blog.content.length >= 100) {
-        const shouldCheck = window.confirm(
-          'Plagiarism check has not been performed. Do you want to check for plagiarism before submitting?'
-        );
-        
-        if (shouldCheck) {
-          await checkPlagiarism();
-          alert('Please review the plagiarism report and click submit again if the score is acceptable.');
-          return;
-        }
+        alert('Please click the "Check Plagiarism" button first, then try publishing again.');
+        return;
       }
     }
 

@@ -571,22 +571,22 @@ const Home = () => {
               [
                 { 
                   number: statsData?.monthlyReaders >= 1000 
-                    ? `${(statsData.monthlyReaders / 1000).toFixed(1)}K+` 
-                    : `${statsData?.monthlyReaders || 0}+`,
+                    ? `${(statsData.monthlyReaders / 1000).toFixed(1)}K` 
+                    : `${statsData?.monthlyReaders || 0}`,
                   label: 'Monthly Readers' 
                 },
                 { 
                   number: statsData?.publishedBlogs >= 1000 
-                    ? `${(statsData.publishedBlogs / 1000).toFixed(1)}K+` 
-                    : `${statsData?.publishedBlogs || 0}+`,
+                    ? `${(statsData.publishedBlogs / 1000).toFixed(1)}K` 
+                    : `${statsData?.publishedBlogs || 0}`,
                   label: 'Published Articles' 
                 },
                 { 
-                  number: `${statsData?.activeWriters || 0}+`,
+                  number: `${statsData?.activeWriters || 0}`,
                   label: 'Active Writers' 
                 },
                 { 
-                  number: `${statsData?.totalCategories || 0}+`,
+                  number: `${statsData?.totalCategories || 0}`,
                   label: 'Categories' 
                 }
               ].map((stat, index) => (
